@@ -45,7 +45,7 @@ SUPER mode is supported on JetPack 5.1.5 and JetPack 6.1 or later (including Jet
 | RTC battery | No | Yes | Yes | Yes | Yes | Yes | Yes |
 | PoE | Yes (unpopulated) | No | No | No | No | No | No |
 | SUPER mode | Orin Nano only | Orin Nano only | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Orin Nano only | Orin Nano only |
-| Dimensions | 100 × 79 mm (carrier board) | 100 × 79 mm (6-layer PCB) | 100 × 79 mm (6-layer PCB) | 100 × 79 mm (8-layer PCB, optional kit) | **100 × 79 mm (board) / 134.6 × 83 × 47.5 mm (kit)** | **55 × 92 mm** (8-layer PCB) | Compact form factor (8-layer PCB) |
+| Dimensions | 100 × 79 mm (carrier board) | 100 × 79 mm (6-layer PCB) | 100 × 79 mm (6-layer PCB) | 100 × 79 mm (8-layer PCB, optional kit) | **100 × 79 mm (board) / 134.6 × 83 × 47.5 mm (kit)** | **55 × 92 mm** (8-layer PCB) | **124 × 80.85 mm** (8-layer PCB) |
 | Operating temp. | 0 °C to 45 °C | 0 °C to 45 °C | 0 °C to 45 °C | **-20 °C to 55 °C** | **-20 °C to 50 °C** | 0 °C to 45 °C | 0 °C to 45 °C |
 | Power protection | Basic | Reverse-polarity protection | Reverse-polarity protection | Reverse-polarity protection | **Reverse-polarity protection** | Automotive-grade E-fuse (OVP / UVP / SCP / OCP / reverse) | Automotive-grade E-fuse (OVP / UVP / SCP / OCP / reverse) |
 | Best for | Prototype evaluation & reference | Cost-sensitive vision / AI production | Standard deployments needing DevKit compatibility & SUPER mode | Industrial wide-temp projects needing 40-pin DevKit compatibility | Industrial sites needing wide temp, HDMI 2.1, dual M.2 & locking GH1.25 I/O | Space-constrained robotics, UAVs & dual-NIC mobile devices | Autonomous vehicles, mobile robots & multi-camera GMSL2 + cellular edge |

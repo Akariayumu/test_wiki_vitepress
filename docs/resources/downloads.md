@@ -53,10 +53,10 @@ import { withBase } from 'vitepress'
     </div>
     <div class="dl-rows">
       <div class="dl-row">
-        <span class="dl-row-label">尺寸与结构</span>
+        <span class="dl-row-label">机械尺寸图</span>
         <div class="dl-chips">
-          <a :href="withBase('/c2402/c2402#产品尺寸-mm')">尺寸与安装孔位说明</a>
-          <span class="dl-muted">（DXF / STEP 模型请联系技术支持获取）</span>
+          <a :href="withBase('/img/c2402-dimensions.webp')" target="_blank">载板尺寸图 (124 × 80.85 mm)</a>
+          <a :href="withBase('/c2402/c2402#产品尺寸-mm')">尺寸与安装螺钉说明</a>
         </div>
       </div>
       <div class="dl-row">

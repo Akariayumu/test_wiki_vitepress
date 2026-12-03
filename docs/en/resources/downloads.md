@@ -55,8 +55,8 @@ Need **3D mechanical CAD models (STEP)** for enclosure fit checks or custom base
       <div class="dl-row">
         <span class="dl-row-label">Mechanical</span>
         <div class="dl-chips">
-          <a :href="withBase('/en/c2402/c2402#dimensions-mm')">Mounting Holes & Dimensions</a>
-          <span class="dl-muted">(DXF / STEP available upon request)</span>
+          <a :href="withBase('/img/c2402-dimensions.webp')" target="_blank">Board Dimensions (124 × 80.85 mm)</a>
+          <a :href="withBase('/en/c2402/c2402#dimensions-mm')">Dimensions & Screw Spec</a>
         </div>
       </div>
       <div class="dl-row">
