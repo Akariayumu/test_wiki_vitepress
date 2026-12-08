@@ -9,22 +9,22 @@ import { withBase } from 'vitepress'
 
 # 硬件资源下载
 
-集中汇总控元科技(KYtech)全系 Jetson Orin 载板与整机套件的**离线 PDF 规格书**、**机械尺寸图**、**接口与引脚定义图**及**刷机与外设驱动指南**。
+集中汇总控元科技(KYtech)全系 Jetson Orin 载板与整机套件的**离线 PDF / Word 规格书**、**机械尺寸图**、**接口与引脚定义图**及**刷机与外设驱动指南**。
 
 ## 规格书速查表
 
-如需直接下载离线规格书，可在下表一键获取对应型号的中英文 PDF；点击型号可跳转至下方完整硬件图纸与驱动入口：
+如需直接下载离线规格书，可在下表一键获取对应型号的中英文 PDF 与可编辑 Word（`.docx`）；点击型号可跳转至下方完整硬件图纸与驱动入口：
 
 <div class="dl-matrix">
 
-| 型号 | 硬件定位与核心特征 | 离线规格书（PDF） | 在线文档 |
+| 型号 | 硬件定位与核心特征 | 离线规格书（PDF / Word） | 在线文档 |
 | :--- | :--- | :--- | :--- |
-| **[C2402](#c2402)** | 4 路 GMSL2 同轴视觉 · 双千兆网口 · 4G/5G 扩展 | <a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c2402/C2402-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a> <a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c2402/C2402-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">EN PDF</a> | [产品页](/c2402/c2402) |
-| **[C2401](#c2401)** | 55 × 92 mm 紧凑板框 · 2.5G + 1G 双网口 · 10–30V XT30 | <a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c2401/C2401-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a> <a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c2401/C2401-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">EN PDF</a> | [产品页](/c2401/c2401) |
-| **[C1903](#c1903)** | -20~50℃ 工业宽温 · 全系 SUPER · GH1.25 锁扣 / 套件 | <a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1903/C1903-%E8%BD%BD%E6%9D%BF%E5%A5%97%E4%BB%B6%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.0.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a> <a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1903/C1903-Carrier-Board-Datasheet-V1.0.pdf" target="_blank" rel="noopener">EN PDF</a> | [产品页](/c1903/c1903) |
-| **[C1902 V2](#c1902-v2)** | 公版 40-pin 兼容 · -20~55℃ 宽温 · 8 层 PCB · REC 键 | <a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1902v2/C1902V2-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V2.0.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a> <a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1902v2/C1902V2-Carrier-Board-Datasheet-V2.0.pdf" target="_blank" rel="noopener">EN PDF</a> | [产品页](/c1902v2/c1902v2) |
-| **[C1901](#c1901)** | 高性价比量产载板 · 6 层沉金全 MLCC · 双 M.2 NVMe | <a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1901/C1901-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.3.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a> <a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1901/C1901-Carrier-Board-Datasheet-V1.3.pdf" target="_blank" rel="noopener">EN PDF</a> | [产品页](/c1901/c1901) |
-| **[C1902](#c1902)** | 公版兼容常温载板 (V1.x) · 直刷官方固件 · 全系 SUPER | <a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1902/C1902-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.1.1.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a> <a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1902/C1902-Carrier-Board-Datasheet-V1.1.1.pdf" target="_blank" rel="noopener">EN PDF</a> | [产品页](/c1902/c1902) |
+| **[C2402](#c2402)** | 4 路 GMSL2 同轴视觉 · 双千兆网口 · 4G/5G 扩展 | <div class="dl-dl-stack"><div class="dl-dl-row"><a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c2402/C2402-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c2402/C2402-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">EN PDF</a></div><div class="dl-dl-row"><a class="dl-pdf-inline is-word" href="https://www.linkzeelabs.com/downloads/c2402/KYtech-C2402-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.docx" target="_blank" rel="noopener">⬇ 中文 Word</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c2402/KYtech-C2402-Carrier-Board-Datasheet.docx" target="_blank" rel="noopener">EN Word</a></div></div> | [产品页](/c2402/c2402) |
+| **[C2401](#c2401)** | 55 × 92 mm 紧凑板框 · 2.5G + 1G 双网口 · 10–30V XT30 | <div class="dl-dl-stack"><div class="dl-dl-row"><a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c2401/C2401-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c2401/C2401-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">EN PDF</a></div><div class="dl-dl-row"><a class="dl-pdf-inline is-word" href="https://www.linkzeelabs.com/downloads/c2401/KYtech-C2401-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.docx" target="_blank" rel="noopener">⬇ 中文 Word</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c2401/KYtech-C2401-Carrier-Board-Datasheet.docx" target="_blank" rel="noopener">EN Word</a></div></div> | [产品页](/c2401/c2401) |
+| **[C1903](#c1903)** | -20~50℃ 工业宽温 · 全系 SUPER · GH1.25 锁扣 / 套件 | <div class="dl-dl-stack"><div class="dl-dl-row"><a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1903/C1903-%E8%BD%BD%E6%9D%BF%E5%A5%97%E4%BB%B6%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.0.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1903/C1903-Carrier-Board-Datasheet-V1.0.pdf" target="_blank" rel="noopener">EN PDF</a></div><div class="dl-dl-row"><a class="dl-pdf-inline is-word" href="https://www.linkzeelabs.com/downloads/c1903/KYtech-C1903-%E8%BD%BD%E6%9D%BF%E5%A5%97%E4%BB%B6%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.0.docx" target="_blank" rel="noopener">⬇ 中文 Word</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1903/KYtech-C1903-Carrier-Board-Datasheet-V1.0.docx" target="_blank" rel="noopener">EN Word</a></div></div> | [产品页](/c1903/c1903) |
+| **[C1902 V2](#c1902-v2)** | 公版 40-pin 兼容 · -20~55℃ 宽温 · 8 层 PCB · REC 键 | <div class="dl-dl-stack"><div class="dl-dl-row"><a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1902v2/C1902V2-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V2.0.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1902v2/C1902V2-Carrier-Board-Datasheet-V2.0.pdf" target="_blank" rel="noopener">EN PDF</a></div><div class="dl-dl-row"><a class="dl-pdf-inline is-word" href="https://www.linkzeelabs.com/downloads/c1902v2/KYtech-C1902V2-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V2.0.docx" target="_blank" rel="noopener">⬇ 中文 Word</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1902v2/KYtech-C1902V2-Carrier-Board-Datasheet-V2.0.docx" target="_blank" rel="noopener">EN Word</a></div></div> | [产品页](/c1902v2/c1902v2) |
+| **[C1901](#c1901)** | 高性价比量产载板 · 6 层沉金全 MLCC · 双 M.2 NVMe | <div class="dl-dl-stack"><div class="dl-dl-row"><a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1901/C1901-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.3.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1901/C1901-Carrier-Board-Datasheet-V1.3.pdf" target="_blank" rel="noopener">EN PDF</a></div><div class="dl-dl-row"><a class="dl-pdf-inline is-word" href="https://www.linkzeelabs.com/downloads/c1901/KYtech-C1901-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.3.docx" target="_blank" rel="noopener">⬇ 中文 Word</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1901/KYtech-C1901-Carrier-Board-Datasheet-V1.3.docx" target="_blank" rel="noopener">EN Word</a></div></div> | [产品页](/c1901/c1901) |
+| **[C1902](#c1902)** | 公版兼容常温载板 (V1.x) · 直刷官方固件 · 全系 SUPER | <div class="dl-dl-stack"><div class="dl-dl-row"><a class="dl-pdf-inline" href="https://www.linkzeelabs.com/downloads/c1902/C1902-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.1.1.pdf" target="_blank" rel="noopener">⬇ 中文 PDF</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1902/C1902-Carrier-Board-Datasheet-V1.1.1.pdf" target="_blank" rel="noopener">EN PDF</a></div><div class="dl-dl-row"><a class="dl-pdf-inline is-word" href="https://www.linkzeelabs.com/downloads/c1902/KYtech-C1902-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.1.1.docx" target="_blank" rel="noopener">⬇ 中文 Word</a><a class="dl-pdf-inline is-alt" href="https://www.linkzeelabs.com/downloads/c1902/KYtech-C1902-Carrier-Board-Datasheet-V1.1.1.docx" target="_blank" rel="noopener">EN Word</a></div></div> | [产品页](/c1902/c1902) |
 
 </div>
 
@@ -48,6 +48,8 @@ import { withBase } from 'vitepress'
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c2402/C2402-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">⬇ 中文规格书 PDF</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c2402/C2402-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">English PDF</a>
+        <a class="dl-btn is-word" href="https://www.linkzeelabs.com/downloads/c2402/KYtech-C2402-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.docx" target="_blank" rel="noopener">⬇ 中文 Word</a>
+        <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c2402/KYtech-C2402-Carrier-Board-Datasheet.docx" target="_blank" rel="noopener">English Word</a>
         <a class="dl-btn" :href="withBase('/c2402/c2402')">在线产品页 →</a>
       </div>
     </div>
@@ -91,6 +93,8 @@ import { withBase } from 'vitepress'
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c2401/C2401-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">⬇ 中文规格书 PDF</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c2401/C2401-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">English PDF</a>
+        <a class="dl-btn is-word" href="https://www.linkzeelabs.com/downloads/c2401/KYtech-C2401-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.docx" target="_blank" rel="noopener">⬇ 中文 Word</a>
+        <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c2401/KYtech-C2401-Carrier-Board-Datasheet.docx" target="_blank" rel="noopener">English Word</a>
         <a class="dl-btn" :href="withBase('/c2401/c2401')">在线产品页 →</a>
       </div>
     </div>
@@ -136,6 +140,8 @@ import { withBase } from 'vitepress'
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c1903/C1903-%E8%BD%BD%E6%9D%BF%E5%A5%97%E4%BB%B6%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.0.pdf" target="_blank" rel="noopener">⬇ 中文规格书 PDF (V1.0)</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1903/C1903-Carrier-Board-Datasheet-V1.0.pdf" target="_blank" rel="noopener">English PDF</a>
+        <a class="dl-btn is-word" href="https://www.linkzeelabs.com/downloads/c1903/KYtech-C1903-%E8%BD%BD%E6%9D%BF%E5%A5%97%E4%BB%B6%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.0.docx" target="_blank" rel="noopener">⬇ 中文 Word</a>
+        <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1903/KYtech-C1903-Carrier-Board-Datasheet-V1.0.docx" target="_blank" rel="noopener">English Word</a>
         <a class="dl-btn" :href="withBase('/c1903/c1903')">在线产品页 →</a>
       </div>
     </div>
@@ -182,6 +188,8 @@ import { withBase } from 'vitepress'
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c1902v2/C1902V2-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V2.0.pdf" target="_blank" rel="noopener">⬇ 中文规格书 PDF (V2.0)</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1902v2/C1902V2-Carrier-Board-Datasheet-V2.0.pdf" target="_blank" rel="noopener">English PDF</a>
+        <a class="dl-btn is-word" href="https://www.linkzeelabs.com/downloads/c1902v2/KYtech-C1902V2-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V2.0.docx" target="_blank" rel="noopener">⬇ 中文 Word</a>
+        <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1902v2/KYtech-C1902V2-Carrier-Board-Datasheet-V2.0.docx" target="_blank" rel="noopener">English Word</a>
         <a class="dl-btn" :href="withBase('/c1902v2/c1902v2')">在线产品页 →</a>
       </div>
     </div>
@@ -225,6 +233,8 @@ import { withBase } from 'vitepress'
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c1901/C1901-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.3.pdf" target="_blank" rel="noopener">⬇ 中文规格书 PDF (V1.3)</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1901/C1901-Carrier-Board-Datasheet-V1.3.pdf" target="_blank" rel="noopener">English PDF</a>
+        <a class="dl-btn is-word" href="https://www.linkzeelabs.com/downloads/c1901/KYtech-C1901-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.3.docx" target="_blank" rel="noopener">⬇ 中文 Word</a>
+        <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1901/KYtech-C1901-Carrier-Board-Datasheet-V1.3.docx" target="_blank" rel="noopener">English Word</a>
         <a class="dl-btn" :href="withBase('/c1901/c1901')">在线产品页 →</a>
       </div>
     </div>
@@ -268,6 +278,8 @@ import { withBase } from 'vitepress'
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c1902/C1902-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.1.1.pdf" target="_blank" rel="noopener">⬇ 中文规格书 PDF (V1.1.1)</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1902/C1902-Carrier-Board-Datasheet-V1.1.1.pdf" target="_blank" rel="noopener">English PDF</a>
+        <a class="dl-btn is-word" href="https://www.linkzeelabs.com/downloads/c1902/KYtech-C1902-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6-V1.1.1.docx" target="_blank" rel="noopener">⬇ 中文 Word</a>
+        <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c1902/KYtech-C1902-Carrier-Board-Datasheet-V1.1.1.docx" target="_blank" rel="noopener">English Word</a>
         <a class="dl-btn" :href="withBase('/c1902/c1902')">在线产品页 →</a>
       </div>
     </div>

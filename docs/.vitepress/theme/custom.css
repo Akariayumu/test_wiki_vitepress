@@ -126,6 +126,18 @@
   white-space: nowrap;
 }
 
+.dl-dl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dl-dl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .dl-pdf-inline {
   display: inline-flex;
   align-items: center;
@@ -160,6 +172,18 @@
   border-color: var(--vp-c-brand-1);
   background-color: var(--vp-c-bg);
   color: var(--vp-c-brand-1) !important;
+}
+
+.dl-pdf-inline.is-word {
+  border-color: rgba(29, 95, 191, 0.35);
+  background-color: rgba(29, 95, 191, 0.08);
+  color: #1d5fbf;
+}
+
+.dl-pdf-inline.is-word:hover {
+  border-color: #1d5fbf;
+  background-color: #1d5fbf;
+  color: var(--vp-c-white) !important;
 }
 
 .dl-card {
@@ -256,6 +280,18 @@
 .dl-btn.is-primary:hover {
   border-color: var(--vp-c-brand-2);
   background-color: var(--vp-c-brand-2);
+  color: var(--vp-c-white) !important;
+}
+
+.dl-btn.is-word {
+  border-color: rgba(29, 95, 191, 0.45);
+  background-color: rgba(29, 95, 191, 0.08);
+  color: #1d5fbf !important;
+}
+
+.dl-btn.is-word:hover {
+  border-color: #1d5fbf;
+  background-color: #1d5fbf;
   color: var(--vp-c-white) !important;
 }
 
