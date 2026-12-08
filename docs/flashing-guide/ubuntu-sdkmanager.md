@@ -23,11 +23,11 @@ NVIDIA 官方的 **SDK Manager** 是为 Jetson 核心卡刷入系统与开发组
 | **JetPack 6.x** | Ubuntu 22.04 | **Ubuntu 20.04 / 22.04 LTS** | 推荐使用 **Ubuntu 22.04 LTS** |
 | **JetPack 7.x** | Ubuntu 24.04 | **Ubuntu 22.04 / 24.04 LTS** | 不支持 Ubuntu 20.04 宿主机；设备固件 `≥ 36.0` 时亦可直接用 [JetPack 7 ISO 启动 U 盘](/flashing-guide/jetpack7-flashing) 免虚拟机安装 |
 
-请提前获取以下官方软件与镜像：
+请提前获取以下软件与镜像：
 
 | 软件 / 镜像 | 获取渠道与说明 |
 | --- | --- |
-| **VMware Workstation Pro** | 虚拟机软件（现已对个人用户免费开放），请前往 [VMware Workstation 官方页面](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) 注册 Broadcom 账号并下载安装 |
+| **VMware Workstation Pro** | 虚拟机软件（已对所有用户免费开放），可前往 [VMwareWorkstation 下载页（GitHub）](https://github.com/201853910/VMwareWorkstation) 直接下载 Windows 安装包（`.exe`）并安装 |
 | **Ubuntu Desktop ISO** | 推荐下载 `ubuntu-22.04.*-desktop-amd64.iso`（刷 JetPack 5 请选 `20.04`）：可从 [Ubuntu 官方发布页](https://releases.ubuntu.com/)、[清华大学开源软件镜像站](https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/) 或 [中国科学技术大学开源镜像站](https://mirrors.ustc.edu.cn/ubuntu-releases/) 获取 |
 | **NVIDIA SDK Manager** | 在 Ubuntu 虚拟机内访问 [NVIDIA SDK Manager 官方页面](https://developer.nvidia.com/sdk-manager) 下载 `.deb` Ubuntu 安装包（需注册免费 NVIDIA Developer 账号） |
 

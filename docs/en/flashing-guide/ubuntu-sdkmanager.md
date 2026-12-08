@@ -23,11 +23,11 @@ Each JetPack generation requires specific host Ubuntu releases. Verify your targ
 | **JetPack 6.x** | Ubuntu 22.04 | **Ubuntu 20.04 / 22.04 LTS** | **Ubuntu 22.04 LTS** recommended |
 | **JetPack 7.x** | Ubuntu 24.04 | **Ubuntu 22.04 / 24.04 LTS** | Ubuntu 20.04 hosts are not supported; devices with UEFI firmware `≥ 36.0` can also use the [JetPack 7 bootable USB ISO installer](/en/flashing-guide/jetpack7-flashing) without a VM |
 
-Download the following official software and images:
+Download the following software and images:
 
-| Software / Image | Official Source & Notes |
+| Software / Image | Source & Notes |
 | --- | --- |
-| **VMware Workstation Pro** | Virtual machine hypervisor (free for personal use) — register a Broadcom account and download from the [official VMware Workstation page](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) |
+| **VMware Workstation Pro** | Virtual machine hypervisor (free for all users) — download the Windows installer (`.exe`) directly from [VMwareWorkstation on GitHub](https://github.com/201853910/VMwareWorkstation) |
 | **Ubuntu Desktop ISO** | Download `ubuntu-22.04.*-desktop-amd64.iso` (or `20.04` for JetPack 5) from [Ubuntu Releases](https://releases.ubuntu.com/) |
 | **NVIDIA SDK Manager** | Download the `.deb` Ubuntu package inside the VM from the [official NVIDIA SDK Manager page](https://developer.nvidia.com/sdk-manager) (free NVIDIA Developer account required) |
 
