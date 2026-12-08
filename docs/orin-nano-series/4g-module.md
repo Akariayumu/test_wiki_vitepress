@@ -13,7 +13,7 @@ outline: deep
 - **载板插槽兼容性**：
   - **C2402**：背面原生配备 **M.2 Key B（2230 / 3042）通信插槽**及正面 **Nano SIM 卡槽**，可直接安装 `EM05` 模块、SIM 卡与 4G 天线。
   - **官方套件 / C1901 / C1902 / C1902 V2 / C1903 / C2401**：载板无原生 M.2 Key B 与 SIM 卡槽（载板上的 M.2 Key M 为 PCIe NVMe 接口、M.2 Key E 为 Wi-Fi 接口，切勿强行混插），需搭配带 SIM 卡座的 **USB 转 M.2 Key B（WWAN）转接板**接入载板 USB 接口，并务必连接好 4G 主天线后再上电。
-- **驱动源码与拨号工具获取**：本文涉及的移远专用驱动源码 `qmi_wwan_q.c` 及拨号程序 `Quectel_QConnectManager_Linux`（如 `Quectel_QConnectManager_Linux_V1.6.5.zip`）可从移远通信官方下载中心获取，或参阅 [硬件资源下载](/resources/downloads) 并联系控元科技技术支持获取验证好的资料包。
+- **驱动源码与拨号工具获取**：本文涉及的移远专用驱动源码 `qmi_wwan_q.c` 及拨号程序 `Quectel_QConnectManager_Linux`（如 `Quectel_QConnectManager_Linux_V1.6.5.zip`）可从移远通信官方下载中心获取，或参阅 [资源下载](/resources/downloads) 并联系控元科技技术支持获取验证好的资料包。
 - **通用内核编译参考**：关于 L4T 内核与 BSP 交叉编译的更多背景说明，也可参阅 [内核与 BSP 编译指南](/hardware-bsp/kernel-and-bsp-build)。
 :::
 

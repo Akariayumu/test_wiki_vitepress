@@ -113,7 +113,7 @@ import { withBase } from 'vitepress'
     <a :href="withBase('/gpio-tutorial/jetpack5-gpio')">JetPack 5 GPIO</a>
     <a :href="withBase('/hardware-bsp/pinmux-device-tree')">Pinmux 与设备树</a>
     <a :href="withBase('/hardware-bsp/kernel-and-bsp-build')">内核与基础镜像构建</a>
-    <a :href="withBase('/resources/downloads')">硬件资源下载</a>
+    <a :href="withBase('/resources/downloads')">资源下载</a>
     <a :href="withBase('/faq/')">FAQ 与故障排查</a>
   </div>
 </div>

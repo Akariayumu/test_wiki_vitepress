@@ -13,7 +13,7 @@ const rootSidebar = [
     text: '产品与选型',
     items: [
       { text: '产品选型对比', link: '/products/compare' },
-      { text: '硬件资源下载', link: '/resources/downloads' },
+      { text: '资源下载', link: '/resources/downloads' },
     ]
   },
   {

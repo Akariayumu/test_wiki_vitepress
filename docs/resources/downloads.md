@@ -1,5 +1,5 @@
 ---
-title: 硬件资源下载
+title: 资源下载
 outline: deep
 ---
 
@@ -7,7 +7,7 @@ outline: deep
 import { withBase } from 'vitepress'
 </script>
 
-# 硬件资源下载
+# 资源下载
 
 集中汇总控元科技(KYtech)全系 Jetson Orin 载板与整机套件的**离线 PDF / Word 规格书**、**机械尺寸图**、**接口与引脚定义图**及**刷机与外设驱动指南**。
 

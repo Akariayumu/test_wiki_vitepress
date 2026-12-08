@@ -196,5 +196,5 @@ sudo ./tools/backup_restore/l4t_backup_restore.sh -r -e nvme0n1 jetson-orin-nano
 
 完成官方固件烧录后，请根据您手中的 C1901 硬件版本号完成后续设备树与驱动配置：
 
-- **USB 3.2 与 C1901 V1.3 专用设备树**：刷入 NVIDIA 原厂固件后，请参考 [Orin Nano / NX USB 配置](/orin-nano-series/usb-config) 安装与当前 JetPack 版本、核心卡型号严格匹配的设备树（DTB）以启用全部 USB 3.2 端口。其中 **C1901 V1.3** 调整了 CSI 与部分引脚电路，需使用匹配的专用设备树文件；若使用 **C1901 V1.2** 搭配 JetPack 5 系列，推荐选用 **JetPack 5.1.4** 固件与对应设备树。详情参见 [C1901 产品介绍](/c1901/c1901) 与 [硬件资源下载](/resources/downloads)。
+- **USB 3.2 与 C1901 V1.3 专用设备树**：刷入 NVIDIA 原厂固件后，请参考 [Orin Nano / NX USB 配置](/orin-nano-series/usb-config) 安装与当前 JetPack 版本、核心卡型号严格匹配的设备树（DTB）以启用全部 USB 3.2 端口。其中 **C1901 V1.3** 调整了 CSI 与部分引脚电路，需使用匹配的专用设备树文件；若使用 **C1901 V1.2** 搭配 JetPack 5 系列，推荐选用 **JetPack 5.1.4** 固件与对应设备树。详情参见 [C1901 产品介绍](/c1901/c1901) 与 [资源下载](/resources/downloads)。
 - **无线网卡驱动**：若在 JetPack 6 / 7 下加装 M.2 Key E 接口的 Intel AX200 / AX210 无线网卡，请参考 [网卡驱动](/orin-nano-series/network-driver) 安装 `backport-iwlwifi-dkms`。

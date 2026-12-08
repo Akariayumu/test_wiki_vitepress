@@ -69,5 +69,5 @@ SUPER 模式支持 JetPack 5.1.5、JetPack 6.1 及以上版本（含 JetPack 7�
 ## 购买与支持
 
 - 产品详情：[C1901](/c1901/c1901) · [C1902](/c1902/c1902) · [C1902 V2](/c1902v2/c1902v2) · [C1903](/c1903/c1903) · [C2401](/c2401/c2401) · [C2402](/c2402/c2402)
-- 硬件资料下载：[硬件资源下载](/resources/downloads)
+- 硬件资料下载：[资源下载](/resources/downloads)
 - 官网：[控元科技(KYtech) — www.linkzeelabs.com](https://www.linkzeelabs.com/)

@@ -209,7 +209,7 @@ lspci -nnk
 - 原理图网络名、SoC 引脚名、Linux 设备节点与外部连接器引脚的对应表。
 - 各核心卡 SKU 与 JetPack 组合的兼容性验证结论及已知注意事项。
 
-已公开的尺寸图、引脚定义与预编译设备树入口汇总于 [硬件资源下载](/resources/downloads)；内核与基础镜像编译步骤参见 [内核与基础镜像构建](/hardware-bsp/kernel-and-bsp-build)。
+已公开的尺寸图、引脚定义与预编译设备树入口汇总于 [资源下载](/resources/downloads)；内核与基础镜像编译步骤参见 [内核与基础镜像构建](/hardware-bsp/kernel-and-bsp-build)。
 
 ## 官方参考
 
