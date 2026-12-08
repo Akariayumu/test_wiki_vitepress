@@ -24,8 +24,13 @@
 DEPLOY_BASE=/wiki-new/ npm run docs:build
 
 # 2. 同步两份：根目录一份（供直接访问 1234），wiki-new/ 子目录一份（供反代）
-rsync -avz --delete --exclude '/wiki-new/' docs/.vitepress/dist/ root@8.138.149.15:/var/www/linkzee-wiki/
-rsync -avz --delete docs/.vitepress/dist/ root@8.138.149.15:/var/www/linkzee-wiki/wiki-new/
+# 注意保留 --exclude '/downloads/'，避免误删服务器上托管的 Word 规格书
+rsync -avz --delete --exclude '/wiki-new/' --exclude '/downloads/' docs/.vitepress/dist/ root@8.138.149.15:/var/www/linkzee-wiki/
+rsync -avz --delete --exclude '/downloads/' docs/.vitepress/dist/ root@8.138.149.15:/var/www/linkzee-wiki/wiki-new/
+
+# 3. 如有更新 Word 规格书，同步 12 份 .docx 到 /downloads/
+rsync -avz datasheets/upload-downloads/ root@8.138.149.15:/var/www/linkzee-wiki/downloads/
+rsync -avz datasheets/upload-downloads/ root@8.138.149.15:/var/www/linkzee-wiki/wiki-new/downloads/
 ```
 
 部署后验证：
