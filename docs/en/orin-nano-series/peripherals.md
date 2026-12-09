@@ -19,7 +19,7 @@ General-purpose UART device nodes and physical connectors vary across JetPack ve
 - **Connector location by carrier board**:
   - **Official DevKit / C1901 / C1902 / C1902 V2**: Exposed on **Pin 8 (`UART1_TX`)** and **Pin 10 (`UART1_RX`)** of the 40-pin expansion header (use Pin 6 or Pin 9 for `GND`).
   - **C1903 / C2402**: No 40-pin header; general-purpose UARTs are exposed on dedicated **4-pin GH1.25** connectors (`UART0` and `UART1` on C1903, `UART1` on C2402; pinout: `1: GND, 2: RX, 3: TX, 4: 5V`).
-  - **C2401**: General-purpose UART is exposed on the rear **30-pin expansion header**, plus a dedicated 4-pin GH1.25 `UART1` connector (**Note**: `UART1` on C2401 is routed from M.2 Key E and requires installing the matching device tree before use; see [C2401 Introduction](/en/c2401/c2401)).
+  - **C2401**: General-purpose UART is exposed on the rear **30-pin expansion header**, plus a dedicated 4-pin GH1.25 `UART1` connector (**Note**: `UART1` on C2401 is routed from M.2 Key E as `UARTB` / `/dev/ttyTHS3` and requires installing the merged device tree before use; see [USB 3.2 + UARTB Merged DTBs](/en/orin-nano-series/usb-config#_3-5-usb-3-2-uartb-merged-dtbs-jetpack-6-2-7-2) and [C2401 Introduction](/en/c2401/c2401)).
 
 ### 1.1 Test UART with CuteCom
 

@@ -7,7 +7,7 @@ outline: deep
 
 After flashing stock NVIDIA Developer Kit firmware onto a Jetson Orin Nano / NX module, installing the device tree (DTB) matched to your **JetPack version** and **Jetson module SKU** enables full USB 3.2 SuperSpeed and USB Type-C functionality on KYtech **C1901, C1902, C1902 V2, C1903, and C2401** carrier boards (including the 3 × USB 3.2 ports on C1901, the 4 × USB 3.2 + Type-C ports on C1902 / C1902 V2, the direct SoC-routed 10Gbps USB 3.2 Type-A port + Type-C on C1903, and the 30-pin expansion USB 3.0 lanes on C2401).
 
-The prebuilt DTB files and version mappings in this guide are maintained in [Akariayumu/board_dts](https://github.com/Akariayumu/board_dts/tree/master/orin-nano-nx-usb-config). Run all commands below in the **Jetson board terminal**.
+The prebuilt DTB files and version mappings in this guide are maintained in [Akariayumu/board_dts](https://github.com/Akariayumu/board_dts) (including both the USB-only directory `orin-nano-nx-usb-config` and the **merged USB 3.2 + UARTB directory `orin-nano-nx-usb-uartb-config`**). Run all commands below in the **Jetson board terminal**.
 
 ::: danger Read Before Proceeding
 - **Never mix versions or module SKUs**: Each DTB file is strictly tied to a specific JetPack release and Jetson module model. Installing a mismatched DTB can break peripherals or prevent the system from booting.
@@ -24,14 +24,22 @@ cat /proc/device-tree/model; echo
 head -1 /etc/nv_tegra_release
 ```
 
-Match your module and L4T version against the table below:
+Match your module and L4T version against the USB-only table (`orin-nano-nx-usb-config/`) below:
 
-| JetPack Version | L4T Release | Orin Nano 4GB | Orin Nano 8GB | Orin NX 8GB | Orin NX 16GB |
-| --- | --- | --- | --- | --- | --- |
-| 5.1.4 | R35.6.0 | `kernel_tegra234-p3767-0004-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0003-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0001-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0000-p3768-0000-a0.dtb` |
-| 5.1.5 (SUPER) | R35.6.1 | `kernel_tegra234-p3767-0004-super-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0003-super-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0001-super-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0000-super-p3768-0000-a0.dtb` |
-| 6.2 | R36.4.3 | `orin_nano_4g.dtb` | `orin_nano_8g.dtb` | `orin_nx_8g.dtb` | `orin_nx_16g.dtb` |
-| 7.2 | R39.x | — | `orin_nano_8gb.dtb` | — | — |
+| JetPack Version | L4T Release | Orin Nano 4GB (`p3767-0004`) | Orin Nano 8GB (`p3767-0003`) | Orin NX 8GB (`p3767-0001`) | Orin NX 16GB (`p3767-0000`) | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5.1.4 | R35.6.0 | `kernel_tegra234-p3767-0004-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0003-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0001-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0000-p3768-0000-a0.dtb` | Verified |
+| 5.1.5 (SUPER) | R35.6.1 | `kernel_tegra234-p3767-0004-super-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0003-super-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0001-super-p3768-0000-a0.dtb` | `kernel_tegra234-p3767-0000-super-p3768-0000-a0.dtb` | Verified |
+| 6.2 | R36.4.3 | `orin_nano_4g.dtb` | `orin_nano_8g.dtb` | `orin_nx_8g.dtb` | `orin_nx_16g.dtb` | Verified |
+| 6.2.2 | R36.5 | `orin_nano_4g.dtb` | `orin_nano_8g.dtb` | `orin_nx_8g.dtb` | `orin_nx_16g.dtb` | Pending verification |
+| 7.2 | R39.x | `orin_nano_4g_jp7.dtb` | `orin_nano_8g_jp7.dtb` (use `orin_nano_8gb.dtb` for DevKit `p3767-0005`) | `orin_nx_8g_jp7.dtb` | `orin_nx_16g_jp7.dtb` | Verified |
+
+If you also need **UARTB (`serial@3110000` → `/dev/ttyTHS3`)** enabled alongside USB 3.2 (for M.2 Key E multiplexed serial connectors such as C2401 rear `UART1` or C1903 `UART0`), use the merged DTBs under `orin-nano-nx-usb-uartb-config/` (see [Section 3.5](#_3-5-usb-3-2-uartb-merged-dtbs-jetpack-6-2-7-2)):
+
+| JetPack Version | L4T Release | Orin Nano 8GB (`p3767-0003`) | Orin NX 16GB (`p3767-0000`) | Status |
+| --- | --- | --- | --- | --- |
+| 6.2 (SUPER) | R36.4.3 | `jetpack-6.2/orin_nano_8g_usb_uartb.dtb` | `jetpack-6.2/orin_nx_16g_usb_uartb.dtb` | Build + diff + overlay verified |
+| 7.2 (SUPER) | R39.x | `jetpack-7.2/orin_nano_8g_jp7_usb_uartb.dtb` | `jetpack-7.2/orin_nx_16g_jp7_usb_uartb.dtb` | Hardware-tested on Nano 8G (USB3.2 + `/dev/ttyTHS1`↔`/dev/ttyTHS3` bidirectional); NX 16G build/overlay verified |
 
 ::: tip Official Firmware Not Installed Yet?
 If you have not flashed the target JetPack release yet, first follow [Install Ubuntu VM and SDK Manager](/en/flashing-guide/ubuntu-sdkmanager) and the flashing guide for your carrier board.
@@ -50,10 +58,10 @@ The steps in Section 3 assume your current working directory is `board_dts/orin-
 
 ## 3. Install the Matching Device Tree
 
-::: warning Choose Only One Branch (Do Not Run All Four Subsections)
-Subsections **3.1 through 3.4** correspond to four mutually exclusive JetPack releases. **Run only the single subsection that matches the JetPack version identified in Section 1**, then skip directly to [Section 4: Verify USB 3.2](#_4-verify-usb-3-2).
+::: warning Choose Only One Branch (Do Not Run Multiple Subsections)
+Subsections **3.1 through 3.5** correspond to mutually exclusive JetPack releases and feature sets (3.1–3.4 for USB-only DTBs; 3.5 for merged USB 3.2 + UARTB DTBs). **Run only the single subsection that matches your JetPack version and requirement**, then skip directly to [Section 4: Verify USB 3.2](#_4-verify-usb-3-2).
 
-Note that replacing the base `FDT` overrides any custom base DTB previously generated by [Jetson-IO](/en/orin-nano-series/expansion-header) (such as 40-pin pinmux changes). If you enabled CSI camera `FDTOVERLAYS` in `extlinux.conf`, preserve that line when editing.
+Note that replacing the base `FDT` overrides any custom base DTB previously generated by [Jetson-IO](/en/orin-nano-series/expansion-header) (such as 40-pin pinmux changes). If you enabled CSI camera `FDTOVERLAYS` in `extlinux.conf`, preserve that line when editing (the merged USB+UARTB DTBs keep full `__symbols__` and remain compatible with `.dtbo` overlays).
 :::
 
 ### 3.1 JetPack 5.1.4
@@ -126,14 +134,16 @@ JetPack 5.x automatically loads the SKU-matched filename from `/boot/dtb/`, so y
    sudo reboot
    ```
 
-### 3.3 JetPack 6.2
+### 3.3 JetPack 6.2 / 6.2.2
 
-JetPack 6.2 installs the DTB into `/boot/dtb/` and references it via the `FDT` directive inside the `LABEL primary` boot entry of `/boot/extlinux/extlinux.conf`:
+JetPack 6.2 (`R36.4.3`) and 6.2.2 (`R36.5`, pending hardware verification) install the DTB into `/boot/dtb/` and reference it via the `FDT` directive inside the `LABEL primary` boot entry of `/boot/extlinux/extlinux.conf`:
 
-1. Enter the `jetpack-6.2` directory:
+1. Enter the directory matching your JetPack release (`jetpack-6.2` for JetPack 6.2, or `jetpack-6.2.2` for JetPack 6.2.2):
 
    ```bash
    cd jetpack-6.2
+   # For JetPack 6.2.2 (R36.5), use:
+   # cd jetpack-6.2.2
    ```
 
 2. Uncomment the single line matching your module SKU (**set only one `dtb` variable**):
@@ -185,31 +195,98 @@ JetPack 6.2 installs the DTB into `/boot/dtb/` and references it via the `FDT` d
 
 ### 3.4 JetPack 7.2
 
-`board_dts` currently provides and verifies **Orin Nano 8GB** only (`orin_nano_8gb.dtb`). Wait for upstream updates for other modules — never use a JetPack 6.2 DTB on JetPack 7.2.
+`board_dts` provides verified JetPack 7.2 (`R39.x`) USB DTBs for all four production module SKUs (and retains `orin_nano_8gb.dtb` for the DevKit `p3767-0005` module). Never mix JetPack 6.2 DTBs on JetPack 7.2.
 
-1. Install the DTB, back up `extlinux.conf`, and open it for editing:
+1. Enter `jetpack-7.2` and uncomment the single line matching your module SKU (**set only one `dtb` variable**):
 
    ```bash
    cd jetpack-7.2
-   dtb=orin_nano_8gb.dtb
+
+   # Orin Nano 4GB (p3767-0004)
+   # dtb=orin_nano_4g_jp7.dtb
+
+   # Orin Nano 8GB (p3767-0003 production module; use orin_nano_8gb.dtb for DevKit p3767-0005)
+   dtb=orin_nano_8g_jp7.dtb
+
+   # Orin NX 8GB (p3767-0001)
+   # dtb=orin_nx_8g_jp7.dtb
+
+   # Orin NX 16GB (p3767-0000)
+   # dtb=orin_nx_16g_jp7.dtb
+   ```
+
+2. Install the DTB, back up `extlinux.conf`, and open it for editing:
+
+   ```bash
    test -f "$dtb" || { echo "Cannot find $dtb"; exit 1; }
-   sudo install -o root -g root -m 0644 "$dtb" "/boot/dtb/$dtb"
+   sudo install -D -o root -g root -m 0644 "$dtb" "/boot/dtb/$dtb"
    sudo cp -a /boot/extlinux/extlinux.conf \
      "/boot/extlinux/extlinux.conf.backup-$(date +%Y%m%d-%H%M%S)"
    sudo nano /boot/extlinux/extlinux.conf
    ```
 
-2. Set `FDT` under `LABEL primary` (if an `FDT` line already exists, replace its path rather than adding a duplicate `FDT` line, and keep `APPEND` intact):
+3. Set `FDT` under `LABEL primary` (if an `FDT` line already exists, replace its path rather than adding a duplicate `FDT` line; keep `APPEND` intact and optionally preserve the original entry as `LABEL backup`):
 
    ```text
-         FDT /boot/dtb/orin_nano_8gb.dtb
+         FDT /boot/dtb/orin_nano_8g_jp7.dtb
    ```
 
-3. Save, verify the boot entry, and reboot:
+4. Save, verify the boot entry, and reboot:
 
    ```bash
    grep -A8 -E '^LABEL[[:space:]]+primary$' /boot/extlinux/extlinux.conf
    sudo reboot
+   ```
+
+### 3.5 USB 3.2 + UARTB Merged DTBs (JetPack 6.2 / 7.2)
+
+If you need both **USB 3.2 SuperSpeed** and **UARTB (`serial@3110000` → `/dev/ttyTHS3`)** enabled together (for example, C2401 rear GH1.25 `UART1` or C1903 `UART0`), use the `orin-nano-nx-usb-uartb-config` directory. These DTBs merge explicit `uartb_pinmux` (`uart2_tx_px4` / `rx_px5` / `rts_px6` / `cts_px7`) onto the verified USB DTBs with no extra `OVERLAYS` required and full `__symbols__` preserved for `jetson-io` / `.dtbo` compatibility.
+
+1. Enter the matching JetPack directory and select your DTB (example below uses **JetPack 7.2 + Orin Nano 8GB**):
+
+   ```bash
+   cd ../orin-nano-nx-usb-uartb-config/jetpack-7.2
+   dtb=orin_nano_8g_jp7_usb_uartb.dtb
+   # JetPack 7.2 Orin NX 16GB: dtb=orin_nx_16g_jp7_usb_uartb.dtb
+   # For JetPack 6.2, enter ../orin-nano-nx-usb-uartb-config/jetpack-6.2:
+   #   Orin Nano 8GB: dtb=orin_nano_8g_usb_uartb.dtb
+   #   Orin NX 16GB:  dtb=orin_nx_16g_usb_uartb.dtb
+
+   test -f "$dtb" || { echo "Cannot find $dtb"; exit 1; }
+   sudo cp -a /boot/extlinux/extlinux.conf \
+     "/boot/extlinux/extlinux.conf.backup-$(date +%Y%m%d-%H%M%S)"
+   sudo install -D -o root -g root -m 0644 "$dtb" "/boot/dtb/$dtb"
+   sudo nano /boot/extlinux/extlinux.conf
+   ```
+
+2. Point `FDT` under `LABEL primary` to the installed DTB and retain the original boot entry as `LABEL backup` (**keep this board's original `APPEND` line unchanged**):
+
+   ```text
+   TIMEOUT 30
+   DEFAULT primary
+
+   MENU TITLE L4T boot options
+
+   LABEL primary
+         MENU LABEL primary kernel (USB3.2 + UARTB)
+         LINUX /boot/Image
+         FDT /boot/dtb/orin_nano_8g_jp7_usb_uartb.dtb
+         INITRD /boot/initrd
+         APPEND ${cbootargs} <keep original APPEND arguments>
+
+   LABEL backup
+         MENU LABEL original kernel (fallback)
+         LINUX /boot/Image
+         INITRD /boot/initrd
+         APPEND ${cbootargs} <keep original APPEND arguments>
+   ```
+
+3. Save, run `sudo reboot`, and verify `/dev/ttyTHS3`, UARTB pinmux, and USB 3.2 after booting:
+
+   ```bash
+   ls -l /dev/ttyTHS*
+   sudo grep -E "UART2_" /sys/kernel/debug/pinctrl/2430000.pinmux/pinmux-pins
+   lsusb -t
    ```
 
 ## 4. Verify USB 3.2
