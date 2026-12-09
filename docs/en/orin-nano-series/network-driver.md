@@ -72,29 +72,37 @@ Onboard RJ45 Ethernet driver requirements across carrier boards are as follows:
 - **Onboard 2.5GbE Port (Requires `r8125` driver)**: The **2.5GbE RJ45 port** on the KYtech **[C2401](/en/c2401/c2401)** (as well as external PCIe/M.2 `RTL8125` adapters) uses the **Realtek RTL8125** controller and requires installing the `r8125` driver after flashing stock NVIDIA firmware.
 
 ::: info RJ45 LED Behavior Notice
-With the generic upstream driver from Realtek's website, the RJ45 link/activity LED blink pattern may differ slightly from factory firmware (2.5GbE link speed and throughput are unaffected). Contact KYtech technical support if you need the LED-customized driver package.
+We recommend using the KYtech-hosted customized driver package (`r8125-9.016.00.zip`) below, which adapts the RJ45 status LED behavior for the C2401 2.5GbE port. With the generic upstream driver from Realtek's website, the RJ45 link/activity LED blink pattern may differ slightly from factory firmware (2.5GbE link speed and throughput are unaffected).
 :::
 
-1. **Download the Realtek `r8125` driver**: Open the [Realtek Linux Driver Download Page](https://www.realtek.com/Download/ToDownload?type=direct&downloadid=3763) and download **2.5G Ethernet LINUX driver r8125** (`.tar.bz2` archive):
+1. **Download and extract the `r8125` driver archive (choose one option)**:
 
-   ![Download the 2.5G Ethernet Linux driver r8125 from Realtek](/img/wiki-MIZimage.png)
+   - **Option 1 (Recommended — LED-adapted package)**: Download [⬇ r8125-9.016.00.zip](https://www.linkzeelabs.com/wiki-new/downloads/drivers/r8125-9.016.00.zip) directly, or fetch and extract it on the Jetson terminal:
 
-   *Navigation tip: You can switch the Realtek webpage language using the globe menu in the top-right corner, then scroll to **Unix (Linux)** and click the download icon next to **`2.5G Ethernet LINUX driver r8125 for kernel up to 6.12`**.*
+     ```bash
+     wget https://www.linkzeelabs.com/wiki-new/downloads/drivers/r8125-9.016.00.zip
+     unzip r8125-9.016.00.zip
+     cd r8125-9.016.00
+     ```
 
-2. **Extract the driver archive**: Transfer the downloaded archive to the Jetson board, extract it, and enter the extracted directory (adjust the version number to match the downloaded release):
+   - **Option 2 (Generic upstream driver from Realtek)**: Open the [Realtek Linux Driver Download Page](https://www.realtek.com/Download/ToDownload?type=direct&downloadid=3763) and download **2.5G Ethernet LINUX driver r8125** (`.tar.bz2` archive), then transfer it to the Jetson board and extract it (adjust the version number to match your downloaded release):
 
-   ```bash
-   tar -xvf r8125-9.016.01.tar.bz2
-   cd r8125-9.016.01
-   ```
+     ![Download the 2.5G Ethernet Linux driver r8125 from Realtek](/img/wiki-MIZimage.png)
 
-3. **Run the automated build and installation script**:
+     *Navigation tip: You can switch the Realtek webpage language using the globe menu in the top-right corner, then scroll to **Unix (Linux)** and click the download icon next to **`2.5G Ethernet LINUX driver r8125 for kernel up to 6.12`**.*
+
+     ```bash
+     tar -xvf r8125-9.016.01.tar.bz2
+     cd r8125-9.016.01
+     ```
+
+2. **Run the automated build and installation script**:
 
    ```bash
    sudo bash autorun.sh
    ```
 
-4. **Reboot and verify the 2.5GbE interface**: Reboot the board (`sudo reboot`) and check that `driver=r8125` is bound:
+3. **Reboot and verify the 2.5GbE interface**: Reboot the board (`sudo reboot`) and check that `driver=r8125` is bound:
 
    ```bash
    sudo lshw -C network

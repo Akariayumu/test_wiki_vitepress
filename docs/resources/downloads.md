@@ -121,7 +121,8 @@ import { withBase } from 'vitepress'
         <div class="dl-chips">
           <a :href="withBase('/flashing-guide/c2401-flashing')">C2401 刷入系统</a>
           <a :href="withBase('/orin-nano-series/usb-config')">USB 配置说明</a>
-          <a :href="withBase('/orin-nano-series/network-driver')">网卡驱动</a>
+          <a :href="withBase('/orin-nano-series/network-driver')">网卡驱动教程</a>
+          <a href="https://www.linkzeelabs.com/wiki-new/downloads/drivers/r8125-9.016.00.zip" target="_blank" rel="noopener">⬇ 2.5G 网卡驱动 (r8125-9.016.00.zip)</a>
         </div>
       </div>
     </div>

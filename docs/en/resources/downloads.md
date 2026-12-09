@@ -121,7 +121,8 @@ Need **3D mechanical CAD models (STEP)** for enclosure fit checks or custom base
         <div class="dl-chips">
           <a :href="withBase('/en/flashing-guide/c2401-flashing')">Flash C2401</a>
           <a :href="withBase('/en/orin-nano-series/usb-config')">USB Config</a>
-          <a :href="withBase('/en/orin-nano-series/network-driver')">NIC Driver</a>
+          <a :href="withBase('/en/orin-nano-series/network-driver')">NIC Driver Guide</a>
+          <a href="https://www.linkzeelabs.com/wiki-new/downloads/drivers/r8125-9.016.00.zip" target="_blank" rel="noopener">⬇ 2.5GbE Driver (r8125-9.016.00.zip)</a>
         </div>
       </div>
     </div>

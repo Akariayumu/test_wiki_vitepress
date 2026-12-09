@@ -72,27 +72,35 @@ outline: deep
 - **板载 2.5G 网口（需安装 `r8125` 驱动）**：控元 **[C2401](/c2401/c2401)** 双网口中的 **2.5GbE 网口**采用 **Realtek RTL8125** 芯片（以及用户自行通过 M.2 外扩的 RTL8125 网卡），在重刷官方纯净系统后需按以下步骤安装驱动。
 
 ::: info 网口指示灯说明
-直接安装 Realtek 官网公版驱动时，RJ45 网口状态指示灯闪烁逻辑可能与出厂镜像存在细微差异（不影响 2.5G 数据传输性能）。如需适配指示灯定义的定制驱动包，请联系控元科技技术支持获取。
+推荐优先使用下方控元科技提供的定制驱动包（`r8125-9.016.00.zip`），已针对 C2401 2.5G 网口适配 RJ45 状态指示灯逻辑。若直接安装 Realtek 官网公版驱动，网口指示灯闪烁逻辑可能与出厂镜像存在细微差异（不影响 2.5G 数据传输性能）。
 :::
 
-1. **下载驱动源码包**：访问 [Realtek 官方 Linux 驱动下载页](https://www.realtek.com/Download/ToDownload?type=direct&downloadid=3763)，在 **Unix (Linux)** 栏目下下载 **2.5G Ethernet LINUX driver r8125**（`.tar.bz2` 压缩包）：
+1. **下载并解压驱动源码包（二选一）**：
 
-   ![在 Realtek 官网下载 2.5G Linux r8125 驱动包](/img/wiki-MIZimage.png)
+   - **方式一（推荐，已适配网口指示灯）**：点击直接下载 [⬇ r8125-9.016.00.zip](https://www.linkzeelabs.com/wiki-new/downloads/drivers/r8125-9.016.00.zip)，或在 Jetson 终端直接下载并解压进入目录：
 
-2. **上传并解压源码包**：将下载的压缩包上传至 Jetson 开发板（或直接在开发板上下载），解压并进入驱动目录（注意将版本号替换为实际下载版本）：
+     ```bash
+     wget https://www.linkzeelabs.com/wiki-new/downloads/drivers/r8125-9.016.00.zip
+     unzip r8125-9.016.00.zip
+     cd r8125-9.016.00
+     ```
 
-   ```bash
-   tar -xvf r8125-9.016.01.tar.bz2
-   cd r8125-9.016.01
-   ```
+   - **方式二（Realtek 官网公版）**：访问 [Realtek 官方 Linux 驱动下载页](https://www.realtek.com/Download/ToDownload?type=direct&downloadid=3763)，在 **Unix (Linux)** 栏目下下载 **2.5G Ethernet LINUX driver r8125**（`.tar.bz2` 压缩包），上传至 Jetson 开发板后解压进入目录（注意将版本号替换为实际下载版本）：
 
-3. **执行自动编译与安装脚本**：
+     ![在 Realtek 官网下载 2.5G Linux r8125 驱动包](/img/wiki-MIZimage.png)
+
+     ```bash
+     tar -xvf r8125-9.016.01.tar.bz2
+     cd r8125-9.016.01
+     ```
+
+2. **执行自动编译与安装脚本**：
 
    ```bash
    sudo bash autorun.sh
    ```
 
-4. **重启并验证 2.5G 网口状态**：安装完成后可执行 `sudo reboot` 重启开发板，随后检查网卡绑定状态：
+3. **重启并验证 2.5G 网口状态**：安装完成后可执行 `sudo reboot` 重启开发板，随后检查网卡绑定状态：
 
    ```bash
    sudo lshw -C network
