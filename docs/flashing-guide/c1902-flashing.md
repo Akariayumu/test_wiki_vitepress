@@ -105,7 +105,7 @@ outline: deep
 
 ::: warning 前置条件与版本支持说明
 - 此操作依赖官方固件缓存环境，请先按第 1 节通过 SDK Manager 完成至少一次烧录（或下载）以创建 `Linux_for_Tegra` 目录。
-- **`C1902 V2` 与 `C1902（V1.1 及以上）` 完整支持 Jetson Orin Nano（4GB / 8GB）与 Jetson Orin NX（8GB / 16GB）全系列开启 SUPER 模式**（搭配 Orin NX 开启 `40W` SUPER 时请使用 `≥ 60W` 电源并确保散热良好；早期 `C1902 V1.0` 仅支持 Orin Nano 开启 SUPER 模式）。
+- **`C1902 V2` 与 `C1902（V1.1 及以上）` 完整支持 Jetson Orin Nano（4GB / 8GB）与 Jetson Orin NX（8GB / 16GB）全系列开启 SUPER 模式**（搭配 Orin NX 开启 `40W` SUPER 时请使用 `≥ 60W` 电源并确保散热良好）。
 :::
 
 ### 2.1 进入恢复模式

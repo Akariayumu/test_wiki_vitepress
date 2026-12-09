@@ -105,7 +105,7 @@ When **INSTALLATION COMPLETED SUCCESSFULLY** appears, click **FINISH**. The boar
 
 ::: warning Prerequisites and SUPER Mode Support
 - Command-line flashing requires the `Linux_for_Tegra` firmware cache created by SDK Manager. Complete at least one SDK Manager download or flash (Section 1) first.
-- **`C1902 V2` and `C1902 (V1.1 and later)` support SUPER mode across all Jetson Orin Nano (4GB / 8GB) and Jetson Orin NX (8GB / 16GB) modules** (when running Orin NX `40W` SUPER mode, use a `≥ 60W` DC power supply with active cooling; early `C1902 V1.0` supports Orin Nano SUPER mode only).
+- **`C1902 V2` and `C1902 (V1.1 and later)` support SUPER mode across all Jetson Orin Nano (4GB / 8GB) and Jetson Orin NX (8GB / 16GB) modules** (when running Orin NX `40W` SUPER mode, use a `≥ 60W` DC power supply with active cooling).
 :::
 
 ### 2.1 Enter Recovery Mode
