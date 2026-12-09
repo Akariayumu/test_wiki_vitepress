@@ -23,7 +23,7 @@ outline: deep
 | 视频解码 | 1 × 4K60 / 5 × 1080p60（H.265） | 同左 | 最高 12 × 1080p30（H.265） | 最高 12 × 1080p60（H.265） |
 
 ::: info SUPER 模式说明
-SUPER 模式支持 JetPack 5.1.5、JetPack 6.1 及以上版本（含 JetPack 7），同时需刷入与核心卡型号及载板匹配的 SUPER 固件配置。其中 **Orin NX SUPER 模式（40W）** 对载板供电余量要求更高，仅在 **C1902（V1.1 及以上）、C1902 V2 与 C1903** 上支持。
+SUPER 模式支持 JetPack 5.1.5、JetPack 6.1 及以上版本（含 JetPack 7），同时需刷入与核心卡型号及载板匹配的 SUPER 固件配置。其中 **Orin NX SUPER 模式（40W）** 对载板供电余量要求更高，支持 **C1902（V1.1 及以上）、C1902 V2、C1903 与 C2401**。
 :::
 
 ## 载板与套件参数对比
@@ -44,7 +44,7 @@ SUPER 模式支持 JetPack 5.1.5、JetPack 6.1 及以上版本（含 JetPack 7�
 | 恢复模式 | 短接 12-pin FC REC 与 GND | 短接 12-pin FC REC 与 GND | 短接 12-pin FC REC 与 GND | 独立 REC 按键（或 12-pin 短接） | 独立 REC 按键或拨码开关 3 | 独立 REC 按键或拨码开关 3 | 独立 REC 按键或拨码开关 3 |
 | RTC 电池 | 不支持 | 支持 | 支持 | 支持 | 支持 | 支持 | 支持 |
 | PoE 供电 | 支持（未焊接） | 不支持 | 不支持 | 不支持 | 不支持 | 不支持 | 不支持 |
-| SUPER 模式 | 仅 Orin Nano | 仅 Orin Nano | 全系列（Orin Nano + Orin NX） | 全系列（Orin Nano + Orin NX） | 全系列（Orin Nano + Orin NX） | 仅 Orin Nano | 仅 Orin Nano |
+| SUPER 模式 | 仅 Orin Nano | 仅 Orin Nano | 全系列（Orin Nano + Orin NX） | 全系列（Orin Nano + Orin NX） | 全系列（Orin Nano + Orin NX） | 全系列（Orin Nano + Orin NX） | 仅 Orin Nano |
 | 外形尺寸 | 100 × 79 mm（载板） | 100 × 79 mm（6 层板） | 100 × 79 mm（6 层板） | 100 × 79 mm（8 层板，可选套件） | **100 × 79 mm（载板）/ 134.6 × 83 × 47.5 mm（套件）** | **55 × 92 mm**（8 层板） | **124 × 80.85 mm**（8 层板） |
 | 工作温度 | 0℃–45℃ | 0℃–45℃ | 0℃–45℃ | **-20℃–55℃** | **-20℃–50℃** | 0℃–45℃ | 0℃–45℃ |
 | 电源保护 | 基础保护 | 反接保护 | 反接保护 | 反接保护 | **反接保护** | 车规级 E-fuse（过压 / 欠压 / 短路 / 过流 / 反接） | 车规级 E-fuse（过压 / 欠压 / 短路 / 过流 / 反接） |

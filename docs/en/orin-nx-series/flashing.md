@@ -29,8 +29,8 @@ Unlike Orin Nano (standard `7W / 15W`, SUPER `25W`), **Jetson Orin NX operates a
 
 ::: warning Orin NX SUPER Mode Carrier Power Restrictions (Important)
 Running Orin NX at **`40W` / `MAXN SUPER`** places significantly higher transient current demands on the carrier board's power delivery network:
-- **Carrier boards supporting Orin NX SUPER mode**: **`C1902 (V1.1 and later)`**, **`C1902 V2`**, and **`C1903`** only (use a **`≥ 60W`** 12V DC power supply with active cooling).
-- **Carrier boards NOT supporting Orin NX SUPER mode**: **NVIDIA Official Developer Kit carrier board**, **`C1901`**, **`C1902 V1.0`**, and **`C2401`**. When pairing Orin NX with these boards, **always flash the standard firmware** (`10W / 15W / 25W`) and do not flash SUPER firmware to avoid over-current protection trips or unexpected reboots under heavy load.
+- **Carrier boards supporting Orin NX SUPER mode**: **`C1902 (V1.1 and later)`**, **`C1902 V2`**, **`C1903`**, and **`C2401`** (use a **`≥ 60W`** 12V DC power supply with active cooling).
+- **Carrier boards NOT supporting Orin NX SUPER mode**: **NVIDIA Official Developer Kit carrier board** and **`C1901`**. When pairing Orin NX with these boards, **always flash the standard firmware** (`10W / 15W / 25W`) and do not flash SUPER firmware to avoid over-current protection trips or unexpected reboots under heavy load.
 :::
 
 Compatibility summary for **Jetson Orin NX** across all carrier boards:
@@ -40,10 +40,9 @@ Compatibility summary for **Jetson Orin NX** across all carrier boards:
 | **C1902 V2** | Supported | **Supported** | 12V (9V–19V) DC5525, `≥ 60W` |
 | **C1903** | Supported | **Supported** | 12V (9.5V–19V) DC5525, `≥ 60W` |
 | **C1902 (V1.1 / V1.1.1)** | Supported | **Supported** | 12V (9V–19V) DC5525, `≥ 60W` |
-| **C1902 (V1.0)** | Supported | Not supported (use standard firmware) | 12V (9V–19V) DC5521, `≥ 45W` |
+| **C2401** | Supported | **Supported** | 12V (10V–30V) XT30, `≥ 60W` |
 | **NVIDIA Official Developer Kit** | Supported | Not supported (use standard firmware) | Bundled 19V DC adapter |
 | **C1901** | Supported | Not supported (use standard firmware) | 12V (9V–19V) DC5521, `≥ 45W` |
-| **C2401** | Supported | Not supported (use standard firmware) | 12V (10V–30V) XT30, `≥ 60W` |
 
 ## 3. JetPack and Host Ubuntu Compatibility
 
@@ -68,11 +67,11 @@ Select the guide matching your carrier board for step-by-step flashing instructi
 | --- | --- | --- | --- |
 | **Host Environment Setup (Prerequisite)** | — | — | [Install Ubuntu VM and SDK Manager](/en/flashing-guide/ubuntu-sdkmanager) |
 | **C1902 V2** | Power off, press and hold the onboard **`REC` button**, then apply power (12-pin header jumper also supported) | Standard & **SUPER firmware** supported | [Flash C1902 / C1902 V2](/en/flashing-guide/c1902-flashing) |
-| **C1902 (V1.x)** | Short `FC REC` (Pin 10) and `GND` (Pin 9 / 11) on the top 12-pin header, then power on | V1.1+ supports **SUPER firmware**; V1.0 standard only | [Flash C1902 / C1902 V2](/en/flashing-guide/c1902-flashing) |
+| **C1902 (V1.x)** | Short `FC REC` (Pin 10) and `GND` (Pin 9 / 11) on the top 12-pin header, then power on | Standard & **SUPER firmware** supported | [Flash C1902 / C1902 V2](/en/flashing-guide/c1902-flashing) |
 | **C1903** | Power off and hold the front **`REC` button** while powering on, or set rear **DIP switch 3** to `ON` (set back to `OFF` once detected) | Standard & **SUPER firmware** supported | [Flash C1903](/en/flashing-guide/c1903-flashing) |
+| **C2401** | Power off and hold the front **`REC` button** while powering on, or set rear **DIP switch 3** to `ON` (set back to `OFF` once detected) | Standard & **SUPER firmware** supported | [Flash C2401](/en/flashing-guide/c2401-flashing) |
 | **NVIDIA Official Developer Kit** | Short `FC REC` (Pin 10) and `GND` (Pin 9 / 11) on the 12-pin header under the module, then power on | Flash standard firmware (Section 1) | [Flash Official Developer Kit](/en/flashing-guide/devkit-flashing) |
 | **C1901** | Short `FC REC` (Pin 10) and `GND` (Pin 9 / 11) on the 12-pin header, then power on | Flash standard firmware (Section 1) | [Flash C1901](/en/flashing-guide/c1901-flashing) |
-| **C2401** | Power off and hold the front **`REC` button** while powering on, or set rear **DIP switch 3** to `ON` (set back to `OFF` once detected) | Flash standard firmware (Section 1) | [Flash C2401](/en/flashing-guide/c2401-flashing) |
 | **JetPack 7 USB ISO Installer (All Boards)** | Boot from a JetPack 7 ISO USB drive to install onto NVMe SSD (requires UEFI firmware `≥ 36.0`) | Enable SUPER power mode only on supported boards | [Flash JetPack 7 (ISO Installer)](/en/flashing-guide/jetpack7-flashing) |
 
 ## 5. Post-Flash Configuration

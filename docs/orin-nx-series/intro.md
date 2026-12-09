@@ -24,7 +24,7 @@ outline: deep
 | **模组接口** | 260-pin SO-DIMM | 260-pin SO-DIMM |
 
 ::: warning Orin NX 40W SUPER 模式载板支持说明
-- **载板供电要求**：Orin NX 开启 `40W / MAXN SUPER` 模式对载板供电链路要求较高，目前控元载板中仅 **C1902（V1.1 及以上版本）、C1902 V2、C1903** 支持 Orin NX 开启 `40W` SUPER 模式；官方开发者套件载板、C1901 及 C2401 仅支持 Orin NX 标准功耗模式（`10W / 15W / 25W`）。详细对比请参见 [产品选型对比](/products/compare)。
+- **载板供电要求**：Orin NX 开启 `40W / MAXN SUPER` 模式对载板供电链路要求较高，目前控元载板中 **C1902（V1.1 及以上版本）、C1902 V2、C1903、C2401** 支持 Orin NX 开启 `40W` SUPER 模式；官方开发者套件载板及 C1901 仅支持 Orin NX 标准功耗模式（`10W / 15W / 25W`）。详细对比请参见 [产品选型对比](/products/compare)。
 - **外部存储必配**：Orin NX 全系核心卡**既无板载 eMMC，也无 microSD 卡槽**，必须搭配 **M.2 NVMe SSD**（推荐）或 USB 存储设备烧录与运行系统。
 :::
 

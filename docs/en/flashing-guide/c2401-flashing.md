@@ -104,9 +104,9 @@ When **INSTALLATION COMPLETED SUCCESSFULLY** appears, click **FINISH**. After bo
 
 ## 2. Flash SUPER Firmware from the Command Line
 
-::: warning Prerequisites and Orin Nano SUPER Compatibility
+::: warning Prerequisites and Full-Lineup SUPER Support
 - Command-line flashing requires the `Linux_for_Tegra` firmware cache created by SDK Manager. Complete at least one SDK Manager download or flash (Section 1) first.
-- **The C2401 supports SUPER mode (`25W` / `MAXN SUPER`) for Jetson Orin Nano (4GB / 8GB) modules only.** When using a **Jetson Orin NX (8GB / 16GB)** module on the C2401, flash the standard firmware from Section 1 (`10W / 15W / 25W`) — Orin NX `40W` SUPER mode is not supported on this board.
+- **The C2401 fully supports SUPER mode across all Jetson Orin Nano (4GB / 8GB) and Jetson Orin NX (8GB / 16GB) modules** (when running Orin NX `40W` SUPER mode, use a **`≥ 60W`** XT30 DC power supply with active cooling).
 :::
 
 ### 2.1 Enter Recovery Mode
@@ -119,7 +119,7 @@ With power disconnected, **first connect the USB Type-C cable between the C2401 
 **Close any running SDK Manager window** before executing the script below. Flashing takes approximately 10–20 minutes.
 :::
 
-Update the **JetPack version** in the `cd` path below (such as `JetPack_6.2.1_...` or `JetPack_7.2_...`) to match the actual folder inside `~/nvidia/nvidia_sdk/`.
+Adjust the **JetPack version** (such as `JetPack_6.2.1_...` or `JetPack_7.2_...`) and **target module directory** (`JETSON_ORIN_NANO_TARGETS` for Orin Nano, or `JETSON_ORIN_NX_TARGETS` for Orin NX) in the `cd` path to match your local cache under `~/nvidia/nvidia_sdk/`. Keep the board target name `jetson-orin-nano-devkit-super` unchanged.
 
 - **Command for JetPack 6 / JetPack 7** (shown with `JetPack_7.2`):
 
@@ -149,12 +149,12 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 After booting and completing initial setup, click the power icon in the top-right corner of the desktop to check **Power Mode**:
 
-- **Orin Nano Standard Mode**: Offers **`7W`** and **`15W`** only.
-- **Orin Nano SUPER Mode**: Unlocks **`25W`** and **`MAXN SUPER`**.
+- **Jetson Orin Nano**: **`25W`** and **`MAXN SUPER`** appear (standard mode offers `7W` / `15W` only).
+- **Jetson Orin NX**: **`40W`** and **`MAXN SUPER`** appear (standard mode offers `10W` / `15W` / `25W` only).
 
-![Verify 25W and MAXN SUPER in the desktop power menu](/img/wiki-9.png)
+![Verify SUPER power mode in the desktop menu](/img/wiki-9.png)
 
-If **`25W`** and **`MAXN SUPER`** appear, SUPER firmware is active. Otherwise, verify that your flash command ended with `jetson-orin-nano-devkit-super` and perform a complete reflash.
+If the SUPER profiles are missing, verify that your flash command ended with `jetson-orin-nano-devkit-super` and perform a complete reflash.
 
 ## 3. Back Up and Restore Existing Firmware
 

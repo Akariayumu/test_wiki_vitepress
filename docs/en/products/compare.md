@@ -23,7 +23,7 @@ All carrier boards below support the following four Jetson Orin modules; AI comp
 | Video decode | 1 × 4K60 / 5 × 1080p60 (H.265) | Same | Up to 12 × 1080p30 (H.265) | Up to 12 × 1080p60 (H.265) |
 
 ::: info SUPER Mode Requirements
-SUPER mode is supported on JetPack 5.1.5 and JetPack 6.1 or later (including JetPack 7), and requires flashing the SUPER firmware configuration matched to your module and carrier board. **Orin NX SUPER mode (40W)** requires higher power delivery headroom and is supported only on the **C1902 (V1.1+), C1902 V2, and C1903**.
+SUPER mode is supported on JetPack 5.1.5 and JetPack 6.1 or later (including JetPack 7), and requires flashing the SUPER firmware configuration matched to your module and carrier board. **Orin NX SUPER mode (40W)** requires higher power delivery headroom and is supported on the **C1902 (V1.1+), C1902 V2, C1903, and C2401**.
 :::
 
 ## Carrier Board & Kit Comparison
@@ -44,7 +44,7 @@ SUPER mode is supported on JetPack 5.1.5 and JetPack 6.1 or later (including Jet
 | Recovery mode | Jumper on 12-pin FC REC & GND | Jumper on 12-pin FC REC & GND | Jumper on 12-pin FC REC & GND | Dedicated REC button (or 12-pin jumper) | Dedicated REC button or DIP switch 3 | Dedicated REC button or DIP switch 3 | Dedicated REC button or DIP switch 3 |
 | RTC battery | No | Yes | Yes | Yes | Yes | Yes | Yes |
 | PoE | Yes (unpopulated) | No | No | No | No | No | No |
-| SUPER mode | Orin Nano only | Orin Nano only | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Orin Nano only | Orin Nano only |
+| SUPER mode | Orin Nano only | Orin Nano only | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Full lineup (Orin Nano + Orin NX) | Orin Nano only |
 | Dimensions | 100 × 79 mm (carrier board) | 100 × 79 mm (6-layer PCB) | 100 × 79 mm (6-layer PCB) | 100 × 79 mm (8-layer PCB, optional kit) | **100 × 79 mm (board) / 134.6 × 83 × 47.5 mm (kit)** | **55 × 92 mm** (8-layer PCB) | **124 × 80.85 mm** (8-layer PCB) |
 | Operating temp. | 0 °C to 45 °C | 0 °C to 45 °C | 0 °C to 45 °C | **-20 °C to 55 °C** | **-20 °C to 50 °C** | 0 °C to 45 °C | 0 °C to 45 °C |
 | Power protection | Basic | Reverse-polarity protection | Reverse-polarity protection | Reverse-polarity protection | **Reverse-polarity protection** | Automotive-grade E-fuse (OVP / UVP / SCP / OCP / reverse) | Automotive-grade E-fuse (OVP / UVP / SCP / OCP / reverse) |

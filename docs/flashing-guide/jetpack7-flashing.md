@@ -137,7 +137,7 @@ flowchart TD
 
 ::: warning 各核心卡与载板的 SUPER 档位说明
 - **Jetson Orin Nano**：标准模式仅有 `7W / 15W`，SUPER 模式下解锁 **`25W`** 与 **`MAXN SUPER`**（官方套件及控元科技全系载板均支持）。
-- **Jetson Orin NX**：标准模式为 `10W / 15W / 25W`，SUPER 模式下解锁 **`40W`** 与 **`MAXN SUPER`**。注意：**仅 `C1902（V1.1+）`、`C1902 V2`、`C1903` 支持开启 Orin NX `40W / MAXN SUPER`**；官方套件、`C1901`、`C2401` 搭配 Orin NX 时请保持在 `25W` 及以下档位运行。
+- **Jetson Orin NX**：标准模式为 `10W / 15W / 25W`，SUPER 模式下解锁 **`40W`** 与 **`MAXN SUPER`**。注意：**`C1902（V1.1+）`、`C1902 V2`、`C1903`、`C2401` 支持开启 Orin NX `40W / MAXN SUPER`**；官方套件、`C1901` 搭配 Orin NX 时请保持在 `25W` 及以下档位运行。
 :::
 
 对于第三方载板，进入系统后请继续参考 [Orin Nano / NX USB 配置](/orin-nano-series/usb-config) 与 [网卡驱动](/orin-nano-series/network-driver) 检查对应 JetPack 7.2 版本的设备树及外设驱动适配情况。

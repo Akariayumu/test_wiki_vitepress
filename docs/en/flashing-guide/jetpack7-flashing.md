@@ -137,7 +137,7 @@ On first boot from the target drive, follow the Ubuntu 24.04 initial setup promp
 
 ::: warning SUPER Mode Profiles and Carrier Compatibility
 - **Jetson Orin Nano**: Standard mode offers `7W / 15W`; SUPER mode unlocks **`25W`** and **`MAXN SUPER`** (supported on the Official Developer Kit and all KYtech carrier boards).
-- **Jetson Orin NX**: Standard mode offers `10W / 15W / 25W`; SUPER mode unlocks **`40W`** and **`MAXN SUPER`**. **Only `C1902 (V1.1+)`, `C1902 V2`, and `C1903` support Orin NX `40W / MAXN SUPER`** — on the Official Developer Kit, `C1901`, and `C2401`, keep Orin NX at `25W` or lower.
+- **Jetson Orin NX**: Standard mode offers `10W / 15W / 25W`; SUPER mode unlocks **`40W`** and **`MAXN SUPER`**. **`C1902 (V1.1+)`, `C1902 V2`, `C1903`, and `C2401` support Orin NX `40W / MAXN SUPER`** — on the Official Developer Kit and `C1901`, keep Orin NX at `25W` or lower.
 :::
 
 On third-party carrier boards, also check [Orin Nano / NX USB Configuration](/en/orin-nano-series/usb-config) and [Network Card Driver](/en/orin-nano-series/network-driver) for JetPack 7.2 device-tree and peripheral driver notes.

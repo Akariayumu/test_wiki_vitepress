@@ -104,9 +104,9 @@ outline: deep
 
 ## 2. 使用命令行刷入 SUPER 固件
 
-::: warning 前置条件与 Orin Nano SUPER 兼容说明
+::: warning 前置条件与全系列 SUPER 支持说明
 - 此操作依赖官方固件缓存目录，请先按第 1 节通过 SDK Manager 完成至少一次烧录（或下载）以创建 `Linux_for_Tegra` 目录。
-- **C2401 仅支持为 Jetson Orin Nano（4GB / 8GB）刷入并开启 SUPER 模式（`25W` / `MAXN SUPER`）**。若在 C2401 上安装的是 **Jetson Orin NX（8GB / 16GB）** 核心卡，请使用第 1 节的标准固件（`10W / 15W / 25W`），不支持 Orin NX `40W` SUPER 模式。
+- **C2401 完整支持 Jetson Orin Nano（4GB / 8GB）与 Jetson Orin NX（8GB / 16GB）全系列核心卡开启 SUPER 模式**（搭配 Orin NX 开启 `40W` SUPER 模式时请使用 **`≥ 60W`** 的 XT30 直流电源并确保散热良好）。
 :::
 
 ### 2.1 进入恢复模式
@@ -119,7 +119,7 @@ outline: deep
 执行命令行烧录前**请先关闭正在运行的 SDK Manager 软件**；烧录过程约需 10～20 分钟。
 :::
 
-请将下方 `cd` 路径中的 **JetPack 版本号**（如 `JetPack_6.2.1_...` 或 `JetPack_7.2_...`）替换为 `~/nvidia/nvidia_sdk/` 下的实际目录名。
+请根据 `~/nvidia/nvidia_sdk/` 下的实际目录名称，调整下方命令中的 **JetPack 版本号**（如 `JetPack_6.2.1_...` 或 `JetPack_7.2_...`）以及**核心卡目标目录**（Orin Nano 通常为 `JETSON_ORIN_NANO_TARGETS`，Orin NX 通常为 `JETSON_ORIN_NX_TARGETS`；命令末尾板级配置名统一保持 `jetson-orin-nano-devkit-super`）。
 
 - **JetPack 6 / JetPack 7 通用刷入指令**（以下以 `JetPack_7.2` 为例）：
 
@@ -149,12 +149,12 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 载板上电开机完成用户配置后，点击桌面右上角的电源图标查看 **Power Mode**：
 
-- **Orin Nano 标准模式**：仅有 **`7W`** 与 **`15W`** 两档；
-- **Orin Nano SUPER 模式**：新增 **`25W`** 与 **`MAXN SUPER`** 档位。
+- **Jetson Orin Nano**：出现 **`25W`** 与 **`MAXN SUPER`** 即生效（标准模式仅有 `7W` / `15W`）；
+- **Jetson Orin NX**：出现 **`40W`** 与 **`MAXN SUPER`** 即生效（标准模式仅有 `10W` / `15W` / `25W`）。
 
-![桌面右上角验证 25W 与 MAXN SUPER 电源模式](/img/wiki-9.png)
+![桌面右上角验证 SUPER 电源模式](/img/wiki-9.png)
 
-若电源模式列表中出现 **`25W`** 和 **`MAXN SUPER`**，说明 SUPER 固件已生效；若仍只有 **`7W`** 和 **`15W`**，请确认刷机命令使用了 `jetson-orin-nano-devkit-super` 配置，重新完整刷入后重启检查。
+若未出现上述 SUPER 档位，请确认刷机命令末尾使用了 `jetson-orin-nano-devkit-super` 配置，重新完整刷入后重启检查。
 
 ## 3. 备份与恢复现有固件
 

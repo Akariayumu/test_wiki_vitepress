@@ -220,7 +220,7 @@ Keep your working directory at `Linux_for_Tegra/source` on the **Ubuntu host PC*
 
 3. Flash the NVMe SSD using either command below according to your target power mode:
 
-   - **SUPER mode configuration** (recommended; note that Orin NX `40W` SUPER mode is supported only on C1902 V1.1+, C1902 V2, and C1903):
+   - **SUPER mode configuration** (recommended; note that Orin NX `40W` SUPER mode is supported on C1902 V1.1+, C1902 V2, C1903, and C2401):
 
      ```bash
      sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \

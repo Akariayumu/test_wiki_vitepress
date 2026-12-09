@@ -24,7 +24,7 @@ The table below lists the hardware specifications of the **Jetson Orin NX module
 | **Form Factor** | 260-pin SO-DIMM | 260-pin SO-DIMM |
 
 ::: warning Carrier Board Support for Orin NX 40W SUPER Mode
-- **Power Delivery Requirement**: Unlocking the `40W / MAXN SUPER` power budget on Orin NX requires upgraded carrier board power delivery. Among KYtech carrier boards, **only C1902 (V1.1+), C1902 V2, and C1903** support Orin NX `40W` SUPER mode. The Official Developer Kit carrier board, C1901, and C2401 support Orin NX standard power modes only (`10W / 15W / 25W`). See [Product Comparison](/en/products/compare) for full details.
+- **Power Delivery Requirement**: Unlocking the `40W / MAXN SUPER` power budget on Orin NX requires upgraded carrier board power delivery. Among KYtech carrier boards, **C1902 (V1.1+), C1902 V2, C1903, and C2401** support Orin NX `40W` SUPER mode. The Official Developer Kit carrier board and C1901 support Orin NX standard power modes only (`10W / 15W / 25W`). See [Product Comparison](/en/products/compare) for full details.
 - **External Storage Required**: Jetson Orin NX modules have **neither onboard eMMC nor a microSD card slot**. An external **M.2 NVMe SSD** (recommended) or USB storage drive is required to flash and boot the system.
 :::
 

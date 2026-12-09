@@ -220,7 +220,7 @@ outline: deep
 
 3. 根据所需的功耗配置选择以下命令之一将新系统刷入 NVMe SSD：
 
-   - **刷入 SUPER 模式配置**（推荐，解锁最高性能档位；注意 Orin NX 仅在 C1902 V1.1+、C1902 V2、C1903 上支持 SUPER 模式）：
+   - **刷入 SUPER 模式配置**（推荐，解锁最高性能档位；注意 Orin NX 支持在 C1902 V1.1+、C1902 V2、C1903、C2401 上开启 SUPER 模式）：
 
      ```bash
      sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
