@@ -15,12 +15,22 @@ The GMSL2 adapter board and Mini-FAKRA coaxial ports carry **PoC (Power over Coa
 
 GMSL camera drivers are strictly matched to the **Jetson module type (Orin Nano / Orin NX)**, the **JetPack (L4T kernel) version**, and the specific **GMSL camera model (serializer + image sensor)**.
 
-First, check your active L4T and JetPack versions in a **Jetson terminal**, then **contact customer support** with your module model, system version, and camera model to obtain the matching GMSL driver package:
+First, check your active L4T, kernel, and JetPack versions in a **Jetson terminal**:
 
 ```bash
 cat /etc/nv_tegra_release
+uname -r
 sudo apt-cache show nvidia-jetpack
 ```
+
+### Direct Prebuilt Driver Downloads (MAX96724 + SenYun SG8 AR0820 5300 GMSL2)
+
+Prebuilt driver packages for the **MAX96724 deserializer board (v4.0.01) + SenYun SG8 AR0820 (5300) GMSL2** camera are available below (for other JetPack versions or GMSL camera sensors, contact customer support):
+
+| Target JetPack Release | Target Kernel | Download | Notes |
+| --- | --- | --- | --- |
+| **JetPack 6.2.3** (L4T `R36.5.2`) | `5.15.199-tegra` | [⬇ JP 6.2.3 Driver (.tar.gz)](https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack6.2.3_r36.5.2_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz) | Prebuilt kernel modules + DTBO + `install.sh` automated installer |
+| **JetPack 7.2.1** (L4T `R39.2.1`) | `6.8.12-1021-tegra` | [⬇ JP 7.2.1 Driver (.tar.gz)](https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz) | Prebuilt kernel modules + DTBO + `src/` source fallback (auto-compiles on minor kernel mismatch; supports `--no-reboot`) |
 
 ## 2. Install Runtime Dependencies
 
@@ -34,16 +44,30 @@ sudo apt install -y deepstream-6.x
 
 ## 3. Deploy the Driver Files
 
-Upload the prebuilt driver package obtained from customer support to the Jetson board and extract it to locate the `bin_copy` directory.
-
-::: warning Back Up Before Overwriting
-Deploying `bin_copy` updates kernel images, device trees, and camera driver files in the root filesystem. Backing up your existing `/boot/Image`, DTB files, and `/boot/extlinux/extlinux.conf` beforehand is recommended.
+::: warning Back Up Before Installing
+Installing the driver updates kernel modules, camera device-tree overlays, and `/boot/extlinux/extlinux.conf`. Back up your existing `/boot/extlinux/extlinux.conf` and DTB files beforehand.
 :::
 
-In the **Jetson terminal**, copy all files under `bin_copy/` to the root directory `/` and reboot for the driver to take effect:
+### Method 1: Automated Installation via `install.sh` (Recommended for JetPack 6.2.3 / 7.2.1 Packages Above)
+
+Because the archive extracts directly into the current directory (without a top-level folder), create a dedicated directory before extracting and running `install.sh` (example below uses **JetPack 7.2.1**; swap the URL and filename for JetPack 6.2.3):
+
+```bash
+mkdir -p ~/gmsl2-driver && cd ~/gmsl2-driver
+wget https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz
+tar -xzf jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz
+sudo bash install.sh
+```
+
+`install.sh` verifies the running kernel (on JetPack 7.2.1, it automatically builds `src/` on-board if kernel headers are installed and the minor version differs), installs `bin_copy/*`, runs `depmod -a`, enables the camera overlay via `jetson-io`, and reboots after 3 seconds (pass `--no-reboot` on JetPack 7.2.1 if you want to power off manually before connecting cameras).
+
+### Method 2: Manual `bin_copy/` Overlay (Legacy Packages Without `install.sh`)
+
+For older offline driver packages containing only `bin_copy/`, copy its contents to `/` and reboot:
 
 ```bash
 sudo cp -rfvp ./bin_copy/* /
+sudo depmod -a
 sudo reboot
 ```
 

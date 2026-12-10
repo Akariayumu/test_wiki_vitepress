@@ -73,6 +73,8 @@ import { withBase } from 'vitepress'
         <span class="dl-row-label">外设与驱动</span>
         <div class="dl-chips">
           <a :href="withBase('/orin-nano-series/gmsl-camera')">GMSL 摄像头配置教程</a>
+          <a href="https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack6.2.3_r36.5.2_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz" target="_blank" rel="noopener">⬇ GMSL2 驱动 (JP 6.2.3 / AR0820)</a>
+          <a href="https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz" target="_blank" rel="noopener">⬇ GMSL2 驱动 (JP 7.2.1 / AR0820)</a>
           <a :href="withBase('/orin-nano-series/4g-module')">4G 模组使用说明</a>
           <a :href="withBase('/orin-nano-series/network-driver')">双网口网卡驱动</a>
         </div>

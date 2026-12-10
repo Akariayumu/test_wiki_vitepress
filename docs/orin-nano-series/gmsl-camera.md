@@ -15,12 +15,22 @@ GMSL2 转接板及 Mini-FAKRA 同轴接口带有 **PoC（Power over Coax，同�
 
 GMSL 相机驱动与 **核心卡型号（Orin Nano / Orin NX）**、**JetPack（L4T 内核）版本** 以及所接入的 **GMSL 相机模组型号（加串器与 Sensor）** 严格绑定。
 
-请先在 **Jetson 开发板终端**执行以下命令查看当前系统的 L4T 与 JetPack 版本，随后携带核心卡型号、系统版本及相机型号**联系客服获取匹配的 GMSL 驱动包**：
+请先在 **Jetson 开发板终端**执行以下命令查看当前系统的 L4T、内核与 JetPack 版本：
 
 ```bash
 cat /etc/nv_tegra_release
+uname -r
 sudo apt-cache show nvidia-jetpack
 ```
+
+### 预编译驱动包直链下载（MAX96724 + 森云 SG8 AR0820 5300 GMSL2）
+
+以下为已编译并通过适配的 **MAX96724 解串板（v4.0.01）+ 森云 SG8 AR0820 (5300) GMSL2** 驱动包，请按系统版本选择下载（其他 JetPack 版本或相机模组请联系客服获取）：
+
+| 适用系统版本 | 目标内核版本 | 驱动包下载 | 说明 |
+| --- | --- | --- | --- |
+| **JetPack 6.2.3**（L4T `R36.5.2`） | `5.15.199-tegra` | [⬇ JP 6.2.3 驱动包 (.tar.gz)](https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack6.2.3_r36.5.2_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz) | 预编译内核模块 + DTBO + `install.sh` 一键安装脚本 |
+| **JetPack 7.2.1**（L4T `R39.2.1`） | `6.8.12-1021-tegra` | [⬇ JP 7.2.1 驱动包 (.tar.gz)](https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz) | 预编译内核模块 + DTBO + `src/` 源码（小版本内核不一致时 `install.sh` 自动本机重编，支持 `--no-reboot`） |
 
 ## 2. 安装前置软件依赖
 
@@ -34,16 +44,30 @@ sudo apt install -y deepstream-6.x
 
 ## 3. 部署驱动文件
 
-将从客服获取的预编译驱动包上传至 Jetson 开发板并解压，确认其中包含 `bin_copy` 目录。
-
 ::: warning 覆盖前建议备份
-覆盖操作会更新根文件系统中的内核镜像、设备树或相机驱动文件。建议在执行前先备份 `/boot` 目录下的原有 `Image`、设备树及 `/boot/extlinux/extlinux.conf` 配置文件。
+部署驱动会更新内核模块、相机设备树 Overlay 及 `/boot/extlinux/extlinux.conf` 启动配置。建议在执行前先备份 `/boot/extlinux/extlinux.conf` 与原有设备树文件。
 :::
 
-在 **Jetson 开发板终端**将 `bin_copy` 目录下的所有文件覆盖复制至系统根目录，完成后先关机断电（若尚未安装转接板与相机）或直接重启系统生效：
+### 方式一：使用 `install.sh` 一键安装（推荐，适用于上述 JetPack 6.2.3 / 7.2.1 驱动包）
+
+压缩包内文件直接位于根目录（无外层文件夹），建议先新建空目录解压再执行安装脚本（以下以 **JetPack 7.2.1** 为例，JetPack 6.2.3 请替换为对应下载链接与文件名）：
+
+```bash
+mkdir -p ~/gmsl2-driver && cd ~/gmsl2-driver
+wget https://www.linkzeelabs.com/wiki-new/downloads/drivers/gmsl2/jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz
+tar -xzf jetson_jetpack7.2.1_r39.2.1_kytechDeserializer4.0.01_SenYun_SG8_AR0820_5300_GMSL2_20261209.tar.gz
+sudo bash install.sh
+```
+
+`install.sh` 会自动校验内核版本（JP 7.2.1 包在内核小版本不匹配且已安装内核头文件时会自动编译 `src/`）、部署 `bin_copy/*`、执行 `depmod -a`，并调用 `jetson-io` 自动启用相机 Overlay，完成后 3 秒自动重启（JP 7.2.1 可附加 `--no-reboot` 参数延后手动关机接相机）。
+
+### 方式二：手动覆盖 `bin_copy/`（适用于不含 `install.sh` 的旧版驱动包）
+
+若使用的是仅包含 `bin_copy/` 目录的离线驱动包，将其覆盖复制至系统根目录并重启：
 
 ```bash
 sudo cp -rfvp ./bin_copy/* /
+sudo depmod -a
 sudo reboot
 ```
 
