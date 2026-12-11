@@ -1,18 +1,13 @@
-/* Mermaid 流程图：修正中文标签被节点边框遮挡的问题。
-   Mermaid 用英文字体测量文字宽度，中文实际更宽，导致节点框偏小、文字溢出被裁切。
-   这里让 HTML 标签不换行、留出内边距，并禁止 SVG 裁剪。 */
-.mermaid .nodeLabel,
-.mermaid .edgeLabel,
-.mermaid .cluster-label {
-  white-space: nowrap;
+/* Mermaid 流程图：隔离 VitePress .vp-doc p 的正文样式，避免标签文字下移或行高错位。
+   注意不要给内联 <span class="nodeLabel"> 设置 padding，否则内嵌块级 <p> 会触发
+   CSS block-in-inline 拆分，在文字上下多出空白行盒导致文字整体下移；
+   也不强行覆盖 white-space，保持渲染期与 Mermaid 测量期换行一致。 */
+.vp-doc .mermaid p {
+  margin: 0;
   line-height: 1.5;
 }
 
-.mermaid .nodeLabel {
-  padding: 0 2px;
-}
-
-/* 关闭对 foreignObject/文本的裁剪，避免中文最后一个字被切掉 */
+/* 关闭对 foreignObject/文本的裁剪，避免不同系统字体下边沿被裁切 */
 .mermaid svg {
   overflow: visible;
 }

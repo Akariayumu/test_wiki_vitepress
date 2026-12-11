@@ -343,6 +343,7 @@ export default withMermaid(defineConfig({
     flowchart: {
       htmlLabels: true,
       padding: 12,
+      wrappingWidth: 280,
       nodeSpacing: 55,
       rankSpacing: 55,
       useMaxWidth: true,
