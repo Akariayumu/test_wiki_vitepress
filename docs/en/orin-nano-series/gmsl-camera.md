@@ -126,7 +126,7 @@ If you received an offline driver source archive (for source-based workflows suc
 - **No `/dev/video*` nodes appear**:
   1. Confirm that `cat /etc/nv_tegra_release` matches the target L4T version of the driver package;
   2. Power off completely and verify that the board-to-board connector on the GMSL2 adapter board is fully seated and the Mini-FAKRA coaxial connector is latched;
-  3. Ensure your power supply (12V recommended) has sufficient power headroom when powering multiple PoC cameras simultaneously.
+  3. Ensure your power supply matches the carrier board voltage rating (e.g., `19V` recommended, `16V–30V` supported on C2402) and has sufficient power headroom when powering multiple PoC cameras simultaneously.
 - **`run_camera` fails with missing libraries or display errors**:
   1. Confirm that `nvidia-opencv` and the matching `deepstream-6.x` package from Section 2 are installed;
   2. `run_camera` opens a graphical preview window — run it from a local desktop terminal or remote desktop session rather than a headless SSH session without X11/display forwarding.

@@ -44,7 +44,7 @@ Need **3D mechanical CAD models (STEP)** for enclosure fit checks or custom base
   </a>
   <div class="dl-card-main">
     <div class="dl-card-top">
-      <div class="dl-card-meta">Up to 4× MAX96724 GMSL2/GMSL1 PoC Cameras · RTL8111 + Intel I210 Dual GbE · M.2 4G/5G · 10–30V XT30 (2+2)</div>
+      <div class="dl-card-meta">Up to 4× MAX96724 GMSL2/GMSL1 PoC Cameras · RTL8111 + Intel I210 Dual GbE · M.2 4G/5G · 19V (16–30V) XT30 (2+2)</div>
       <div class="dl-card-actions">
         <a class="dl-btn is-primary" href="https://www.linkzeelabs.com/downloads/c2402/C2402-Carrier-Board-Datasheet.pdf" target="_blank" rel="noopener">⬇ Datasheet PDF</a>
         <a class="dl-btn" href="https://www.linkzeelabs.com/downloads/c2402/C2402-%E8%BD%BD%E6%9D%BF%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf" target="_blank" rel="noopener">中文 PDF</a>

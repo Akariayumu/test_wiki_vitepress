@@ -71,7 +71,7 @@ The pinout of the **12-pin button / debug header** (used on the Official DevKit,
 
 ::: warning Hardware Safety & Operating Guidelines
 - **Never hot-plug hardware**: Always disconnect main power completely before installing or removing the Jetson Orin NX module, NVMe SSD, or CSI camera ribbon cables.
-- **Use a sufficiently rated power supply**: Match the connector and voltage range of your carrier board (for example, `12V` (`9V–19V` compatible) DC5525 on C1902 V2 / C1903, or `12V` (`10V–30V` compatible) XT30 on C2401 / C2402). A power adapter rated at **60W or higher** is recommended for Orin NX systems, especially in `40W` SUPER mode.
+- **Use a sufficiently rated power supply**: Match the connector and voltage range of your carrier board (for example, `12V` (`9V–19V` compatible) DC5525 on C1902 V2 / C1903, `12V` (`10V–30V` compatible) XT30 on C2401, or `19V` (`16V–30V` compatible) XT30 (2+2) on C2402). A power adapter rated at **60W or higher** is recommended for Orin NX systems, especially in `40W` SUPER mode.
 - **Active cooling is required**: Orin NX generates significantly more heat than Orin Nano under sustained workloads and in `40W` mode. Always mount an active PWM fan heatsink with proper thermal contact and unobstructed airflow.
 - **Install an NVMe SSD before flashing**: Because Orin NX **does not support microSD cards and has no onboard eMMC**, install a **single-sided M.2 NVMe SSD** (or high-speed USB 3.2 drive) before flashing and booting.
 :::

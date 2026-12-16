@@ -71,7 +71,7 @@ The pinout of the **12-pin button / debug header** (used on the Official DevKit,
 
 ::: warning Hardware Safety & Operating Guidelines
 - **Never hot-plug hardware**: Always disconnect main power completely before installing or removing the Jetson module, NVMe SSD, or CSI camera ribbon cables.
-- **Match carrier board power requirements**: Power connectors and input voltage ranges differ across carrier boards (for example, `19V` DC5525 on the Official DevKit; `12V` (`9V–19V` compatible) DC5521 on C1901; `12V` (`9V–19V` compatible) DC5525 on C1902 / C1902 V2 / C1903; and `12V` (`10V–30V` compatible) XT30 on C2401 / C2402). Always use a quality power supply rated at **45W or higher** for Orin Nano systems.
+- **Match carrier board power requirements**: Power connectors and input voltage ranges differ across carrier boards (for example, `19V` DC5525 on the Official DevKit; `12V` (`9V–19V` compatible) DC5521 on C1901; `12V` (`9V–19V` compatible) DC5525 on C1902 / C1902 V2 / C1903; `12V` (`10V–30V` compatible) XT30 on C2401; and `19V` (`16V–30V` compatible) XT30 (2+2) on C2402). Always use a quality power supply rated at **45W or higher** for Orin Nano systems.
 - **Ensure proper cooling**: Verify that the heatsink and fan are securely mounted and unobstructed, especially during sustained AI inference or `25W` SUPER mode operation.
 - **Install boot storage before flashing**: Because Orin Nano modules have no onboard eMMC, install a **single-sided M.2 NVMe SSD** (or USB storage / microSD card on DevKit modules) before flashing and booting.
 :::
