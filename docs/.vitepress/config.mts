@@ -13,6 +13,7 @@ const rootSidebar = [
     text: '产品与选型',
     items: [
       { text: '产品选型对比', link: '/products/compare' },
+      { text: 'AI 性能实测', link: '/products/ai-benchmark' },
       { text: '资源下载', link: '/resources/downloads' },
     ]
   },
@@ -141,6 +142,7 @@ const enSidebar = [
     text: 'Products & Selection',
     items: [
       { text: 'Product Comparison', link: '/en/products/compare' },
+      { text: 'AI Benchmarks', link: '/en/products/ai-benchmark' },
       { text: 'Hardware Resources', link: '/en/resources/downloads' },
     ]
   },

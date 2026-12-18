@@ -363,3 +363,241 @@
     gap: 4px;
   }
 }
+
+/* AI 性能实测页：KPI 卡片、测试基线条与横向对比条形图 */
+.bm-env-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.bm-env-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.bm-env-pill strong {
+  color: var(--vp-c-text-1);
+  margin-right: 4px;
+}
+
+.bm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.bm-kpi-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background-color: var(--vp-c-bg-soft);
+  transition: border-color 0.2s;
+}
+
+.bm-kpi-card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.bm-kpi-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  letter-spacing: 0.02em;
+}
+
+.bm-kpi-val {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--vp-c-brand-1);
+}
+
+.bm-kpi-model {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.bm-kpi-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}
+
+.bm-chart {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 14px 0 20px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.bm-chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  margin-bottom: 12px;
+}
+
+.bm-bar-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 136px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.bm-bar-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  line-height: 1.35;
+}
+
+.bm-bar-label small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.bm-bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--vp-c-default-soft);
+  overflow: hidden;
+  display: flex;
+}
+
+.bm-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--vp-c-brand-1);
+}
+
+.bm-bar-fill.is-llm {
+  background-color: #2563eb;
+}
+
+.bm-bar-fill.is-vlm {
+  background-color: #7c3aed;
+}
+
+.bm-bar-seg {
+  height: 100%;
+}
+
+.bm-bar-seg.seg-pre {
+  background-color: #64748b;
+}
+
+.bm-bar-seg.seg-prefill {
+  background-color: #2563eb;
+}
+
+.bm-bar-seg.seg-decode {
+  background-color: #10b981;
+}
+
+.bm-bar-seg.seg-sample {
+  background-color: var(--vp-c-brand-1);
+}
+
+.bm-bar-val {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+
+.bm-bar-val small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.bm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--vp-c-divider);
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+.bm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bm-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.bm-download-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 18px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.bm-download-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.bm-download-desc {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 768px) {
+  .bm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bm-bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+  }
+
+  .bm-bar-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .bm-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

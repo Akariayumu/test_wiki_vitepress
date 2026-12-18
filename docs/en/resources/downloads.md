@@ -330,6 +330,8 @@ Need **3D mechanical CAD models (STEP)** for enclosure fit checks or custom base
     <a :href="withBase('/en/flashing-guide/ubuntu-sdkmanager')">Ubuntu & SDK Manager Setup</a>
     <a :href="withBase('/en/flashing-guide/jetpack7-flashing')">JetPack 7 Flashing</a>
     <a :href="withBase('/en/products/compare')">Product Comparison Matrix</a>
+    <a :href="withBase('/en/products/ai-benchmark')">Orin NX AI Benchmarks</a>
+    <a href="https://www.linkzeelabs.com/wiki-new/downloads/benchmarks/orin_nx_ai_models_benchmark.xlsx" target="_blank" rel="noopener">⬇ AI Benchmark Data (.xlsx)</a>
   </div>
 </div>
 

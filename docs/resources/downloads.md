@@ -330,6 +330,8 @@ import { withBase } from 'vitepress'
     <a :href="withBase('/flashing-guide/ubuntu-sdkmanager')">Ubuntu 与 SDK Manager 安装</a>
     <a :href="withBase('/flashing-guide/jetpack7-flashing')">JetPack 7 刷入系统</a>
     <a :href="withBase('/products/compare')">全系产品选型对比</a>
+    <a :href="withBase('/products/ai-benchmark')">Orin NX AI 性能实测</a>
+    <a href="https://www.linkzeelabs.com/wiki-new/downloads/benchmarks/orin_nx_ai_models_benchmark.xlsx" target="_blank" rel="noopener">⬇ AI 实测数据 (.xlsx)</a>
   </div>
 </div>
 

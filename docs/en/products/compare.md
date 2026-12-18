@@ -63,7 +63,7 @@ SUPER mode is supported on JetPack 5.1.5 and JetPack 6.1 or later (including Jet
 | Establish a hardware and software compatibility baseline against NVIDIA reference documentation | Official Developer Kit | Ideal for initial bring-up and reference testing; production deployment still requires evaluating enclosure dimensions, wide-voltage power, and thermal margins. |
 
 ::: tip Selection Checklist
-Always confirm module SKU, JetPack version, camera interface and channel count, storage capacity, thermal design, and mechanical clearance before finalizing hardware selection.
+Always confirm module SKU, JetPack version, camera interface and channel count, storage capacity, thermal design, and mechanical clearance before finalizing hardware selection. For measured Orin NX 16GB Super performance across Vision, LLM/VLM, and VLA workloads, see [AI Benchmarks](/en/products/ai-benchmark).
 :::
 
 ## Purchase & Support

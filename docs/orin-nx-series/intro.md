@@ -78,6 +78,7 @@ NVIDIA 未单独发售“Orin NX 官方开发者套件”，工程与开发通�
 
 ## 下一步
 
+- 查看 11 个主流视觉 / LLM / VLM / VLA 模型实测帧率与功耗：[AI 性能实测（Orin NX 16GB Super）](/products/ai-benchmark)
 - 对比各款控元载板（含 SUPER 模式支持矩阵）：[产品选型对比](/products/compare)
 - 为 Orin NX 烧录 JetPack 系统：[Orin NX 刷机教程](/orin-nx-series/flashing)
 - 首次开机登录与外设开发：[连接到 Jetson 系统](/orin-nano-series/connect-jetson)（软件与外设教程与 Orin Nano 通用）

@@ -78,6 +78,7 @@ The pinout of the **12-pin button / debug header** (used on the Official DevKit,
 
 ## Next Steps
 
+- View real-world FPS, tok/s, Hz, and power across 11 Vision / LLM / VLM / VLA models: [AI Benchmarks (Orin NX 16GB Super)](/en/products/ai-benchmark)
 - Compare carrier boards and SUPER mode compatibility: [Product Comparison](/en/products/compare)
 - Flash JetPack OS onto Orin NX: [Flash Orin NX](/en/orin-nx-series/flashing)
 - First-boot login and peripheral tutorials: [Connect to the Jetson System](/en/orin-nano-series/connect-jetson) (software and peripheral guides apply equally to Orin Nano and Orin NX)
