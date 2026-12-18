@@ -18,21 +18,21 @@ outline: deep
 <div class="bm-kpi-grid">
   <div class="bm-kpi-card">
     <div class="bm-kpi-tag">视觉分类 · TensorRT INT8</div>
-    <div class="bm-kpi-val">968 FPS</div>
-    <div class="bm-kpi-model">ResNet-50 (BS=1)</div>
-    <div class="bm-kpi-sub">单帧 1.03 ms · 21.8 W（双 DLA 可卸载 716 FPS）</div>
+    <div class="bm-kpi-val">968 → 1792 FPS</div>
+    <div class="bm-kpi-model">ResNet-50 (BS=1 / 并发 BS=16)</div>
+    <div class="bm-kpi-sub">单帧 1.03 ms · 并发能效 64.2 FPS/W（双 DLA 716 FPS）</div>
   </div>
   <div class="bm-kpi-card">
     <div class="bm-kpi-tag">目标检测 · TensorRT INT8</div>
-    <div class="bm-kpi-val">130 FPS</div>
-    <div class="bm-kpi-model">YOLO11m-det (640×640)</div>
-    <div class="bm-kpi-sub">单帧 7.69 ms · 23.5 W（YOLOv8n 达 385 FPS）</div>
+    <div class="bm-kpi-val">130 → 152 FPS</div>
+    <div class="bm-kpi-model">YOLO11m-det (BS=1 / 并发 BS=8)</div>
+    <div class="bm-kpi-sub">单帧 7.69 ms · YOLOv8n 385 → 525 FPS</div>
   </div>
   <div class="bm-kpi-card">
     <div class="bm-kpi-tag">单目深度 · TensorRT FP16</div>
-    <div class="bm-kpi-val">47.5 FPS</div>
+    <div class="bm-kpi-val">47.5 → 51.5 FPS</div>
     <div class="bm-kpi-model">Depth Anything V2 Small</div>
-    <div class="bm-kpi-sub">518×686 · 单帧 21.1 ms · 28.8 W</div>
+    <div class="bm-kpi-sub">518×686 · 单帧 21.1 ms · BS=4 并发 30.6 W</div>
   </div>
   <div class="bm-kpi-card">
     <div class="bm-kpi-tag">端侧大模型 · GGUF Q4_K_M</div>
@@ -62,44 +62,63 @@ outline: deep
 
 ## 1. 视觉模型实测（TensorRT 11.4.1）
 
-5 款视觉模型均选取 **`BS=1` 实时单流**与各自最优精度（CNN 类采用强类型 INT8，Transformer 类采用 FP16），兼顾极低单帧延迟、高帧率与低整板功耗。
+5 款视觉模型均采用各自最优精度（CNN 类强类型 INT8，Transformer 类 FP16），同时展示 **`BS=1` 实时单流**（最低单帧延迟）与 **`2 Streams` 高 Batch 多流并发**（峰值吞吐）两档实测表现。
 
 <div class="bm-chart">
-  <div class="bm-chart-title">实时单流吞吐对比（BS=1，越高越好）</div>
+  <div class="bm-chart-title">实时单流（BS=1）vs 多流并发峰值吞吐对比（FPS，越高越好）</div>
   <div class="bm-bar-row">
     <div class="bm-bar-label">ResNet-50<small>224×224 · INT8</small></div>
-    <div class="bm-bar-track"><div class="bm-bar-fill" style="width: 100%"></div></div>
-    <div class="bm-bar-val">968.4 FPS<small>1.03 ms · 21.8 W</small></div>
+    <div class="bm-bar-track">
+      <div class="bm-bar-seg seg-single" style="width: 54.0%" title="BS=1 单流: 968.4 FPS (1.03 ms)"></div>
+      <div class="bm-bar-seg seg-batch" style="width: 46.0%" title="BS=16 × 2 Streams 并发: 1792.2 FPS"></div>
+    </div>
+    <div class="bm-bar-val">968 → 1792 FPS<small>BS=1 1.03 ms · BS=16 并发</small></div>
   </div>
   <div class="bm-bar-row">
     <div class="bm-bar-label">YOLOv8n-det<small>640×640 · INT8</small></div>
-    <div class="bm-bar-track"><div class="bm-bar-fill" style="width: 39.8%"></div></div>
-    <div class="bm-bar-val">385.1 FPS<small>2.60 ms · 20.2 W</small></div>
+    <div class="bm-bar-track">
+      <div class="bm-bar-seg seg-single" style="width: 21.5%" title="BS=1 单流: 385.1 FPS (2.60 ms)"></div>
+      <div class="bm-bar-seg seg-batch" style="width: 7.8%" title="BS=16 × 2 Streams 并发: 524.8 FPS"></div>
+    </div>
+    <div class="bm-bar-val">385 → 525 FPS<small>BS=1 2.60 ms · BS=16 并发</small></div>
   </div>
   <div class="bm-bar-row">
     <div class="bm-bar-label">ViT-B/16<small>224×224 · FP16</small></div>
-    <div class="bm-bar-track"><div class="bm-bar-fill" style="width: 22.3%"></div></div>
-    <div class="bm-bar-val">215.7 FPS<small>4.63 ms · 29.0 W</small></div>
+    <div class="bm-bar-track">
+      <div class="bm-bar-seg seg-single" style="width: 12.0%" title="BS=1 单流: 215.7 FPS (4.63 ms)"></div>
+      <div class="bm-bar-seg seg-batch" style="width: 6.1%" title="BS=16 × 2 Streams 并发: 324.9 FPS"></div>
+    </div>
+    <div class="bm-bar-val">216 → 325 FPS<small>BS=1 4.63 ms · BS=16 并发</small></div>
   </div>
   <div class="bm-bar-row">
     <div class="bm-bar-label">YOLO11m-det<small>640×640 · INT8</small></div>
-    <div class="bm-bar-track"><div class="bm-bar-fill" style="width: 13.4%"></div></div>
-    <div class="bm-bar-val">130.1 FPS<small>7.69 ms · 23.5 W</small></div>
+    <div class="bm-bar-track">
+      <div class="bm-bar-seg seg-single" style="width: 7.3%" title="BS=1 单流: 130.1 FPS (7.69 ms)"></div>
+      <div class="bm-bar-seg seg-batch" style="width: 1.2%" title="BS=8 × 2 Streams 并发: 152.2 FPS"></div>
+    </div>
+    <div class="bm-bar-val">130 → 152 FPS<small>BS=1 7.69 ms · BS=8 并发</small></div>
   </div>
   <div class="bm-bar-row">
     <div class="bm-bar-label">Depth Anything V2 S<small>518×686 · FP16</small></div>
-    <div class="bm-bar-track"><div class="bm-bar-fill" style="width: 4.9%"></div></div>
-    <div class="bm-bar-val">47.5 FPS<small>21.05 ms · 28.8 W</small></div>
+    <div class="bm-bar-track">
+      <div class="bm-bar-seg seg-single" style="width: 2.7%" title="BS=1 单流: 47.5 FPS (21.05 ms)"></div>
+      <div class="bm-bar-seg seg-batch" style="width: 0.4%" title="BS=4 × 2 Streams 并发: 51.5 FPS"></div>
+    </div>
+    <div class="bm-bar-val">47.5 → 51.5 FPS<small>BS=1 21.1 ms · BS=4 并发</small></div>
+  </div>
+  <div class="bm-legend">
+    <span class="bm-legend-item"><span class="bm-legend-dot seg-single"></span>单流实时（BS=1，单帧最低延迟）</span>
+    <span class="bm-legend-item"><span class="bm-legend-dot seg-batch"></span>多流并发增量（2 Streams + 高 Batch 峰值吞吐）</span>
   </div>
 </div>
 
-| 模型 | 输入尺寸 | 推荐配置 | 吞吐 (FPS) | 单帧延迟 | 整板功耗 | 能效 (FPS/W) |
+| 模型 | 输入尺寸 | 精度 | 单流实时 (`BS=1`) | 单帧延迟 | 并发峰值 (`2 Streams`) | 并发功耗 / 能效 |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| **ResNet-50** | `224×224` | GPU INT8 (`BS=1`) | **968.4** | **1.03 ms** | 21.8 W | 44.3 |
-| **YOLOv8n-det** | `640×640` | GPU INT8 (`BS=1`) | **385.1** | **2.60 ms** | 20.2 W | 19.1 |
-| **ViT-B/16** | `224×224` | GPU FP16 (`BS=1`) | **215.7** | **4.63 ms** | 29.0 W | 7.43 |
-| **YOLO11m-det** | `640×640` | GPU INT8 (`BS=1`) | **130.1** | **7.69 ms** | 23.5 W | 5.54 |
-| **Depth Anything V2 Small** | `518×686` | GPU FP16 (`BS=1`) | **47.5** | **21.05 ms** | 28.8 W | 1.65 |
+| **ResNet-50** | `224×224` | GPU INT8 | **968.4 FPS** *(21.8 W)* | **1.03 ms** | **1792.2 FPS** *(`BS=16`)* | 27.9 W / **64.2 FPS/W** |
+| **YOLOv8n-det** | `640×640` | GPU INT8 | **385.1 FPS** *(20.2 W)* | **2.60 ms** | **524.8 FPS** *(`BS=16`)* | 23.6 W / **22.2 FPS/W** |
+| **ViT-B/16** | `224×224` | GPU FP16 | **215.7 FPS** *(29.0 W)* | **4.63 ms** | **324.9 FPS** *(`BS=16`)* | 33.9 W / **9.60 FPS/W** |
+| **YOLO11m-det** | `640×640` | GPU INT8 | **130.1 FPS** *(23.5 W)* | **7.69 ms** | **152.2 FPS** *(`BS=8`)* | 26.5 W / **5.74 FPS/W** |
+| **Depth Anything V2 Small** | `518×686` | GPU FP16 | **47.5 FPS** *(28.8 W)* | **21.05 ms** | **51.5 FPS** *(`BS=4`)* | 30.6 W / **1.68 FPS/W** |
 
 > **工程补充**：
 > - **INT8 提速且降耗**：相比同配置 FP16，ResNet-50 提速 **+49.4%** 且降耗 `3.2 W`，YOLO11m-det 提速 **+37.7%** 且降耗 `4.0 W`。
